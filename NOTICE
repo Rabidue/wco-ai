@@ -1,0 +1,20 @@
+WCO.ai — Word & Context Optimization
+Copyright 2026 WCO.ai
+
+This product includes software developed at WCO.ai.
+
+---
+
+This product includes the following third-party software:
+
+@toon-format/toon (MIT License)
+  The TOON adapter wraps the official reference implementation rather than
+  reimplementing the specification, so that WCO's TOON output is by construction
+  identical to the format's own definition. Version is pinned and recorded in the
+  adapter's version string as build metadata (for example, 1.0.0+toon.4.1.1).
+  https://github.com/toon-format/toon
+
+gpt-tokenizer (MIT License)
+  Provides the published OpenAI BPE vocabularies used for exact token counting.
+  Vocabularies are bundled, so counting requires no network access.
+  https://github.com/niieani/gpt-tokenizer

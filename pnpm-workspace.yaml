@@ -1,0 +1,14 @@
+packages:
+  - packages/*
+
+# esbuild compiles a native binary during install and is the only dependency
+# permitted to run a build script. Everything else installs without executing
+# code, so a transitive postinstall cannot run unnoticed in CI.
+#
+# pnpm 11 reads `allowBuilds`; `onlyBuiltDependencies` is kept for pnpm 10
+# compatibility so a contributor on either major version gets a clean install.
+allowBuilds:
+  esbuild: true
+
+onlyBuiltDependencies:
+  - esbuild

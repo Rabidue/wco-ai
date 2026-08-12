@@ -1,0 +1,63 @@
+{
+  "name": "@wco-ai/core",
+  "version": "0.1.0",
+  "description": "WCO AI — format-neutral optimization router and lossless engine. Use fewer tokens. Keep the context.",
+  "keywords": [
+    "llm",
+    "tokens",
+    "prompt",
+    "compression",
+    "optimization",
+    "tokenizer",
+    "toon",
+    "csv",
+    "json"
+  ],
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./adapters": {
+      "types": "./dist/adapters/index.d.ts",
+      "import": "./dist/adapters/index.js"
+    },
+    "./tokenizers": {
+      "types": "./dist/tokenizer/index.d.ts",
+      "import": "./dist/tokenizer/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE", "NOTICE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@toon-format/toon": "4.1.1",
+    "@wco-ai/adapter-sdk": "workspace:^",
+    "gpt-tokenizer": "3.4.0"
+  },
+  "devDependencies": {
+    "typescript": "5.7.3",
+    "vitest": "3.0.2"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rabidue/wco-ai.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://wco.ai"
+}

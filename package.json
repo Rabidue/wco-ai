@@ -1,0 +1,31 @@
+{
+  "name": "wco-ai-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "WCO AI \u2014 Word & Context Optimization. Format-neutral optimization engine and benchmark lab.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.13.0",
+    "pnpm": ">=11"
+  },
+  "packageManager": "pnpm@11.21.0",
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/**\" run build",
+    "typecheck": "pnpm -r --filter \"./packages/**\" run typecheck",
+    "test": "pnpm -r --filter \"./packages/**\" run test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "bench": "node --experimental-strip-types benchmarks/harness/measure.mts",
+    "bench:verify": "node scripts/verify-results.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.18.0",
+    "@types/node": "22.10.7",
+    "eslint": "9.18.0",
+    "prettier": "3.4.2",
+    "typescript": "5.7.3",
+    "typescript-eslint": "8.21.0",
+    "vitest": "3.0.2"
+  }
+}

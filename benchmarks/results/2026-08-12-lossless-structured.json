@@ -1,0 +1,3336 @@
+{
+  "schema": "wco.benchmark.results/v1",
+  "generatedAt": "2026-08-12T19:16:27.894Z",
+  "source": "WCO reproduction",
+  "note": "Every number here was measured by this repository, not copied from a third-party claim. Third-party reported figures are stored separately in benchmarks/results/third-party-claims.json and must never be merged into this file.",
+  "reproduce": "node --experimental-strip-types benchmarks/harness/measure.mts",
+  "environment": {
+    "node": "v22.13.0",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "tokenizerImplementation": "gpt-tokenizer@3.4.0",
+  "adapterVersions": [
+    "1.0.0",
+    "1.0.0+spec.2025-11-22"
+  ],
+  "cells": [
+    {
+      "dataset": "table-10",
+      "datasetFamily": "flat-uniform-table",
+      "recordCount": 10,
+      "model": "openai/gpt-4o",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 272,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 48,
+      "netSavingsPercent": 17.65,
+      "instructionTokens": 59,
+      "compressionMs": 19.408,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 50,
+          "netSavingsPercent": 18.38,
+          "compressionMs": 1.939,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 48,
+          "netSavingsPercent": 17.65,
+          "compressionMs": 0.692,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 38,
+          "netSavingsPercent": 13.97,
+          "compressionMs": 0.652,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "table-10",
+      "datasetFamily": "flat-uniform-table",
+      "recordCount": 10,
+      "model": "openai/gpt-4.1",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 272,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 48,
+      "netSavingsPercent": 17.65,
+      "instructionTokens": 59,
+      "compressionMs": 2.641,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 50,
+          "netSavingsPercent": 18.38,
+          "compressionMs": 0.295,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 48,
+          "netSavingsPercent": 17.65,
+          "compressionMs": 0.085,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 38,
+          "netSavingsPercent": 13.97,
+          "compressionMs": 0.101,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "table-10",
+      "datasetFamily": "flat-uniform-table",
+      "recordCount": 10,
+      "model": "openai/gpt-3.5-turbo",
+      "tokenizer": "cl100k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 272,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 49,
+      "netSavingsPercent": 18.01,
+      "instructionTokens": 59,
+      "compressionMs": 4.094,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 50,
+          "netSavingsPercent": 18.38,
+          "compressionMs": 0.21,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 49,
+          "netSavingsPercent": 18.01,
+          "compressionMs": 0.065,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 38,
+          "netSavingsPercent": 13.97,
+          "compressionMs": 0.081,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "table-10",
+      "datasetFamily": "flat-uniform-table",
+      "recordCount": 10,
+      "model": "anthropic/claude-sonnet-4",
+      "tokenizer": "o200k_base-approx-for-anthropic",
+      "tokenizerExact": false,
+      "baselineTokens": 272,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 48,
+      "netSavingsPercent": 17.65,
+      "instructionTokens": 59,
+      "compressionMs": 2.117,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 50,
+          "netSavingsPercent": 18.38,
+          "compressionMs": 0.288,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 48,
+          "netSavingsPercent": 17.65,
+          "compressionMs": 0.067,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 38,
+          "netSavingsPercent": 13.97,
+          "compressionMs": 0.073,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "table-100",
+      "datasetFamily": "flat-uniform-table",
+      "recordCount": 100,
+      "model": "openai/gpt-4o",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 2760,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 1218,
+      "netSavingsPercent": 44.13,
+      "instructionTokens": 59,
+      "compressionMs": 13.814,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 1218,
+          "netSavingsPercent": 44.13,
+          "compressionMs": 0.437,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 1040,
+          "netSavingsPercent": 37.68,
+          "compressionMs": 0.794,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 1028,
+          "netSavingsPercent": 37.25,
+          "compressionMs": 0.509,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "table-100",
+      "datasetFamily": "flat-uniform-table",
+      "recordCount": 100,
+      "model": "openai/gpt-4.1",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 2760,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 1218,
+      "netSavingsPercent": 44.13,
+      "instructionTokens": 59,
+      "compressionMs": 11.481,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 1218,
+          "netSavingsPercent": 44.13,
+          "compressionMs": 0.441,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 1040,
+          "netSavingsPercent": 37.68,
+          "compressionMs": 0.89,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 1028,
+          "netSavingsPercent": 37.25,
+          "compressionMs": 0.527,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "table-100",
+      "datasetFamily": "flat-uniform-table",
+      "recordCount": 100,
+      "model": "openai/gpt-3.5-turbo",
+      "tokenizer": "cl100k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 2767,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 1219,
+      "netSavingsPercent": 44.05,
+      "instructionTokens": 59,
+      "compressionMs": 19.545,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 1219,
+          "netSavingsPercent": 44.05,
+          "compressionMs": 9.697,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 1040,
+          "netSavingsPercent": 37.59,
+          "compressionMs": 0.738,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 1028,
+          "netSavingsPercent": 37.15,
+          "compressionMs": 0.482,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "table-100",
+      "datasetFamily": "flat-uniform-table",
+      "recordCount": 100,
+      "model": "anthropic/claude-sonnet-4",
+      "tokenizer": "o200k_base-approx-for-anthropic",
+      "tokenizerExact": false,
+      "baselineTokens": 2760,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 1218,
+      "netSavingsPercent": 44.13,
+      "instructionTokens": 59,
+      "compressionMs": 9.815,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 1218,
+          "netSavingsPercent": 44.13,
+          "compressionMs": 0.313,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 1040,
+          "netSavingsPercent": 37.68,
+          "compressionMs": 0.737,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 1028,
+          "netSavingsPercent": 37.25,
+          "compressionMs": 0.476,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "table-1000",
+      "datasetFamily": "flat-uniform-table",
+      "recordCount": 1000,
+      "model": "openai/gpt-4o",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 28300,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 12917,
+      "netSavingsPercent": 45.64,
+      "instructionTokens": 59,
+      "compressionMs": 88.379,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 12917,
+          "netSavingsPercent": 45.64,
+          "compressionMs": 3.896,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 10939,
+          "netSavingsPercent": 38.65,
+          "compressionMs": 5.952,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 10928,
+          "netSavingsPercent": 38.61,
+          "compressionMs": 3.718,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "table-1000",
+      "datasetFamily": "flat-uniform-table",
+      "recordCount": 1000,
+      "model": "openai/gpt-4.1",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 28300,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 12917,
+      "netSavingsPercent": 45.64,
+      "instructionTokens": 59,
+      "compressionMs": 67.1,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 12917,
+          "netSavingsPercent": 45.64,
+          "compressionMs": 2.332,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 10939,
+          "netSavingsPercent": 38.65,
+          "compressionMs": 3.195,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 10928,
+          "netSavingsPercent": 38.61,
+          "compressionMs": 2.517,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "table-1000",
+      "datasetFamily": "flat-uniform-table",
+      "recordCount": 1000,
+      "model": "openai/gpt-3.5-turbo",
+      "tokenizer": "cl100k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 28355,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 12918,
+      "netSavingsPercent": 45.56,
+      "instructionTokens": 59,
+      "compressionMs": 65.956,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 12918,
+          "netSavingsPercent": 45.56,
+          "compressionMs": 2.132,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 10939,
+          "netSavingsPercent": 38.58,
+          "compressionMs": 3.343,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 10928,
+          "netSavingsPercent": 38.54,
+          "compressionMs": 2.451,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "table-1000",
+      "datasetFamily": "flat-uniform-table",
+      "recordCount": 1000,
+      "model": "anthropic/claude-sonnet-4",
+      "tokenizer": "o200k_base-approx-for-anthropic",
+      "tokenizerExact": false,
+      "baselineTokens": 28300,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 12917,
+      "netSavingsPercent": 45.64,
+      "instructionTokens": 59,
+      "compressionMs": 61.651,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 12917,
+          "netSavingsPercent": 45.64,
+          "compressionMs": 2.044,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 10939,
+          "netSavingsPercent": 38.65,
+          "compressionMs": 3.155,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 10928,
+          "netSavingsPercent": 38.61,
+          "compressionMs": 2.439,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "timeseries-500",
+      "datasetFamily": "time-series",
+      "recordCount": 500,
+      "model": "openai/gpt-4o",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 14667,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 4954,
+      "netSavingsPercent": 33.78,
+      "instructionTokens": 59,
+      "compressionMs": 30.245,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 4954,
+          "netSavingsPercent": 33.78,
+          "compressionMs": 1.144,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 3976,
+          "netSavingsPercent": 27.11,
+          "compressionMs": 2.161,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 3931,
+          "netSavingsPercent": 26.8,
+          "compressionMs": 1.211,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "timeseries-500",
+      "datasetFamily": "time-series",
+      "recordCount": 500,
+      "model": "openai/gpt-4.1",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 14667,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 4954,
+      "netSavingsPercent": 33.78,
+      "instructionTokens": 59,
+      "compressionMs": 30.328,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 4954,
+          "netSavingsPercent": 33.78,
+          "compressionMs": 1.077,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 3976,
+          "netSavingsPercent": 27.11,
+          "compressionMs": 2.163,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 3931,
+          "netSavingsPercent": 26.8,
+          "compressionMs": 1.192,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "timeseries-500",
+      "datasetFamily": "time-series",
+      "recordCount": 500,
+      "model": "openai/gpt-3.5-turbo",
+      "tokenizer": "cl100k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 14667,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 4922,
+      "netSavingsPercent": 33.56,
+      "instructionTokens": 59,
+      "compressionMs": 30.655,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 4922,
+          "netSavingsPercent": 33.56,
+          "compressionMs": 1.123,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 3943,
+          "netSavingsPercent": 26.88,
+          "compressionMs": 1.665,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 3931,
+          "netSavingsPercent": 26.8,
+          "compressionMs": 1.176,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "timeseries-500",
+      "datasetFamily": "time-series",
+      "recordCount": 500,
+      "model": "anthropic/claude-sonnet-4",
+      "tokenizer": "o200k_base-approx-for-anthropic",
+      "tokenizerExact": false,
+      "baselineTokens": 14667,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 4954,
+      "netSavingsPercent": 33.78,
+      "instructionTokens": 59,
+      "compressionMs": 30.763,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 4954,
+          "netSavingsPercent": 33.78,
+          "compressionMs": 1.17,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 3976,
+          "netSavingsPercent": 27.11,
+          "compressionMs": 1.766,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 3931,
+          "netSavingsPercent": 26.8,
+          "compressionMs": 1.213,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "tools-30",
+      "datasetFamily": "tool-definitions",
+      "recordCount": 30,
+      "model": "openai/gpt-4o",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 1072,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 314,
+      "netSavingsPercent": 29.29,
+      "instructionTokens": 59,
+      "compressionMs": 3.221,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 314,
+          "netSavingsPercent": 29.29,
+          "compressionMs": 0.048,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 306,
+          "netSavingsPercent": 28.54,
+          "compressionMs": 0.321,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 229,
+          "netSavingsPercent": 21.36,
+          "compressionMs": 0.082,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "tools-30",
+      "datasetFamily": "tool-definitions",
+      "recordCount": 30,
+      "model": "openai/gpt-4.1",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 1072,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 314,
+      "netSavingsPercent": 29.29,
+      "instructionTokens": 59,
+      "compressionMs": 2.33,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 314,
+          "netSavingsPercent": 29.29,
+          "compressionMs": 0.045,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 306,
+          "netSavingsPercent": 28.54,
+          "compressionMs": 0.165,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 229,
+          "netSavingsPercent": 21.36,
+          "compressionMs": 0.076,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "tools-30",
+      "datasetFamily": "tool-definitions",
+      "recordCount": 30,
+      "model": "openai/gpt-3.5-turbo",
+      "tokenizer": "cl100k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 1121,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 312,
+      "netSavingsPercent": 27.83,
+      "instructionTokens": 59,
+      "compressionMs": 3.055,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 312,
+          "netSavingsPercent": 27.83,
+          "compressionMs": 0.045,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 303,
+          "netSavingsPercent": 27.03,
+          "compressionMs": 0.157,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 229,
+          "netSavingsPercent": 20.43,
+          "compressionMs": 0.075,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "tools-30",
+      "datasetFamily": "tool-definitions",
+      "recordCount": 30,
+      "model": "anthropic/claude-sonnet-4",
+      "tokenizer": "o200k_base-approx-for-anthropic",
+      "tokenizerExact": false,
+      "baselineTokens": 1072,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 314,
+      "netSavingsPercent": 29.29,
+      "instructionTokens": 59,
+      "compressionMs": 2.316,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 314,
+          "netSavingsPercent": 29.29,
+          "compressionMs": 0.054,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 306,
+          "netSavingsPercent": 28.54,
+          "compressionMs": 0.171,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 229,
+          "netSavingsPercent": 21.36,
+          "compressionMs": 0.087,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "logs-300",
+      "datasetFamily": "log-records",
+      "recordCount": 300,
+      "model": "openai/gpt-4o",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 10521,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 3119,
+      "netSavingsPercent": 29.65,
+      "instructionTokens": 59,
+      "compressionMs": 20.652,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 3119,
+          "netSavingsPercent": 29.65,
+          "compressionMs": 0.359,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 2540,
+          "netSavingsPercent": 24.14,
+          "compressionMs": 1.118,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 2330,
+          "netSavingsPercent": 22.15,
+          "compressionMs": 0.612,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "logs-300",
+      "datasetFamily": "log-records",
+      "recordCount": 300,
+      "model": "openai/gpt-4.1",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 10521,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 3119,
+      "netSavingsPercent": 29.65,
+      "instructionTokens": 59,
+      "compressionMs": 19.674,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 3119,
+          "netSavingsPercent": 29.65,
+          "compressionMs": 0.346,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 2540,
+          "netSavingsPercent": 24.14,
+          "compressionMs": 1.238,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 2330,
+          "netSavingsPercent": 22.15,
+          "compressionMs": 0.56,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "logs-300",
+      "datasetFamily": "log-records",
+      "recordCount": 300,
+      "model": "openai/gpt-3.5-turbo",
+      "tokenizer": "cl100k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 11385,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 3129,
+      "netSavingsPercent": 27.48,
+      "instructionTokens": 59,
+      "compressionMs": 20.839,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 3129,
+          "netSavingsPercent": 27.48,
+          "compressionMs": 0.345,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 2549,
+          "netSavingsPercent": 22.39,
+          "compressionMs": 1.131,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 2331,
+          "netSavingsPercent": 20.47,
+          "compressionMs": 0.562,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "logs-300",
+      "datasetFamily": "log-records",
+      "recordCount": 300,
+      "model": "anthropic/claude-sonnet-4",
+      "tokenizer": "o200k_base-approx-for-anthropic",
+      "tokenizerExact": false,
+      "baselineTokens": 10521,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 3119,
+      "netSavingsPercent": 29.65,
+      "instructionTokens": 59,
+      "compressionMs": 19.92,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 3119,
+          "netSavingsPercent": 29.65,
+          "compressionMs": 0.327,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 2540,
+          "netSavingsPercent": 24.14,
+          "compressionMs": 1.159,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 2330,
+          "netSavingsPercent": 22.15,
+          "compressionMs": 0.592,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "nested-100",
+      "datasetFamily": "nested-records",
+      "recordCount": 100,
+      "model": "openai/gpt-4o",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 2427,
+      "winner": "tron",
+      "winnerVersion": "1.0.0+spec.2025-11-22",
+      "bypassed": false,
+      "netTokensSaved": 696,
+      "netSavingsPercent": 28.68,
+      "instructionTokens": 60,
+      "compressionMs": 22.979,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 696,
+          "netSavingsPercent": 28.68,
+          "compressionMs": 10.493,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -624,
+          "netSavingsPercent": -25.71,
+          "compressionMs": 2.662,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "Records contain nested objects or arrays, which a flat table cannot express."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "nested-100",
+      "datasetFamily": "nested-records",
+      "recordCount": 100,
+      "model": "openai/gpt-4.1",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 2427,
+      "winner": "tron",
+      "winnerVersion": "1.0.0+spec.2025-11-22",
+      "bypassed": false,
+      "netTokensSaved": 696,
+      "netSavingsPercent": 28.68,
+      "instructionTokens": 60,
+      "compressionMs": 9.665,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 696,
+          "netSavingsPercent": 28.68,
+          "compressionMs": 0.582,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -624,
+          "netSavingsPercent": -25.71,
+          "compressionMs": 1.369,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "Records contain nested objects or arrays, which a flat table cannot express."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "nested-100",
+      "datasetFamily": "nested-records",
+      "recordCount": 100,
+      "model": "openai/gpt-3.5-turbo",
+      "tokenizer": "cl100k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 2420,
+      "winner": "tron",
+      "winnerVersion": "1.0.0+spec.2025-11-22",
+      "bypassed": false,
+      "netTokensSaved": 625,
+      "netSavingsPercent": 25.83,
+      "instructionTokens": 60,
+      "compressionMs": 10.366,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 625,
+          "netSavingsPercent": 25.83,
+          "compressionMs": 0.504,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -701,
+          "netSavingsPercent": -28.97,
+          "compressionMs": 1.467,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "Records contain nested objects or arrays, which a flat table cannot express."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "nested-100",
+      "datasetFamily": "nested-records",
+      "recordCount": 100,
+      "model": "anthropic/claude-sonnet-4",
+      "tokenizer": "o200k_base-approx-for-anthropic",
+      "tokenizerExact": false,
+      "baselineTokens": 2427,
+      "winner": "tron",
+      "winnerVersion": "1.0.0+spec.2025-11-22",
+      "bypassed": false,
+      "netTokensSaved": 696,
+      "netSavingsPercent": 28.68,
+      "instructionTokens": 60,
+      "compressionMs": 8.734,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 696,
+          "netSavingsPercent": 28.68,
+          "compressionMs": 0.477,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -624,
+          "netSavingsPercent": -25.71,
+          "compressionMs": 1.392,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "Records contain nested objects or arrays, which a flat table cannot express."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "irregular-100",
+      "datasetFamily": "irregular-records",
+      "recordCount": 100,
+      "model": "openai/gpt-4o",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 1487,
+      "winner": "tron",
+      "winnerVersion": "1.0.0+spec.2025-11-22",
+      "bypassed": false,
+      "netTokensSaved": 165,
+      "netSavingsPercent": 11.1,
+      "instructionTokens": 60,
+      "compressionMs": 5.737,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 165,
+          "netSavingsPercent": 11.1,
+          "compressionMs": 0.526,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -506,
+          "netSavingsPercent": -34.03,
+          "compressionMs": 0.77,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "Records contain nested objects or arrays, which a flat table cannot express."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "irregular-100",
+      "datasetFamily": "irregular-records",
+      "recordCount": 100,
+      "model": "openai/gpt-4.1",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 1487,
+      "winner": "tron",
+      "winnerVersion": "1.0.0+spec.2025-11-22",
+      "bypassed": false,
+      "netTokensSaved": 165,
+      "netSavingsPercent": 11.1,
+      "instructionTokens": 60,
+      "compressionMs": 4.67,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 165,
+          "netSavingsPercent": 11.1,
+          "compressionMs": 0.293,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -506,
+          "netSavingsPercent": -34.03,
+          "compressionMs": 0.71,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "Records contain nested objects or arrays, which a flat table cannot express."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "irregular-100",
+      "datasetFamily": "irregular-records",
+      "recordCount": 100,
+      "model": "openai/gpt-3.5-turbo",
+      "tokenizer": "cl100k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 1551,
+      "winner": "tron",
+      "winnerVersion": "1.0.0+spec.2025-11-22",
+      "bypassed": false,
+      "netTokensSaved": 167,
+      "netSavingsPercent": 10.77,
+      "instructionTokens": 60,
+      "compressionMs": 4.895,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 167,
+          "netSavingsPercent": 10.77,
+          "compressionMs": 0.372,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -515,
+          "netSavingsPercent": -33.2,
+          "compressionMs": 0.627,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "Records contain nested objects or arrays, which a flat table cannot express."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "irregular-100",
+      "datasetFamily": "irregular-records",
+      "recordCount": 100,
+      "model": "anthropic/claude-sonnet-4",
+      "tokenizer": "o200k_base-approx-for-anthropic",
+      "tokenizerExact": false,
+      "baselineTokens": 1487,
+      "winner": "tron",
+      "winnerVersion": "1.0.0+spec.2025-11-22",
+      "bypassed": false,
+      "netTokensSaved": 165,
+      "netSavingsPercent": 11.1,
+      "instructionTokens": 60,
+      "compressionMs": 5.234,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 165,
+          "netSavingsPercent": 11.1,
+          "compressionMs": 0.241,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -506,
+          "netSavingsPercent": -34.03,
+          "compressionMs": 1.185,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "Records contain nested objects or arrays, which a flat table cannot express."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "delimiter-heavy-100",
+      "datasetFamily": "adversarial",
+      "recordCount": 100,
+      "model": "openai/gpt-4o",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 1502,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 591,
+      "netSavingsPercent": 39.35,
+      "instructionTokens": 59,
+      "compressionMs": 6.359,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 591,
+          "netSavingsPercent": 39.35,
+          "compressionMs": 0.209,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 385,
+          "netSavingsPercent": 25.63,
+          "compressionMs": 0.689,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 346,
+          "netSavingsPercent": 23.04,
+          "compressionMs": 0.197,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "delimiter-heavy-100",
+      "datasetFamily": "adversarial",
+      "recordCount": 100,
+      "model": "openai/gpt-4.1",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 1502,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 591,
+      "netSavingsPercent": 39.35,
+      "instructionTokens": 59,
+      "compressionMs": 5.615,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 591,
+          "netSavingsPercent": 39.35,
+          "compressionMs": 0.156,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 385,
+          "netSavingsPercent": 25.63,
+          "compressionMs": 0.423,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 346,
+          "netSavingsPercent": 23.04,
+          "compressionMs": 0.194,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "delimiter-heavy-100",
+      "datasetFamily": "adversarial",
+      "recordCount": 100,
+      "model": "openai/gpt-3.5-turbo",
+      "tokenizer": "cl100k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 1489,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 579,
+      "netSavingsPercent": 38.89,
+      "instructionTokens": 59,
+      "compressionMs": 5.137,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 579,
+          "netSavingsPercent": 38.89,
+          "compressionMs": 0.156,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 385,
+          "netSavingsPercent": 25.86,
+          "compressionMs": 0.384,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 346,
+          "netSavingsPercent": 23.24,
+          "compressionMs": 0.202,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "delimiter-heavy-100",
+      "datasetFamily": "adversarial",
+      "recordCount": 100,
+      "model": "anthropic/claude-sonnet-4",
+      "tokenizer": "o200k_base-approx-for-anthropic",
+      "tokenizerExact": false,
+      "baselineTokens": 1502,
+      "winner": "csv-schema",
+      "winnerVersion": "1.0.0",
+      "bypassed": false,
+      "netTokensSaved": 591,
+      "netSavingsPercent": 39.35,
+      "instructionTokens": 59,
+      "compressionMs": 5.001,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": 591,
+          "netSavingsPercent": 39.35,
+          "compressionMs": 0.154,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": 385,
+          "netSavingsPercent": 25.63,
+          "compressionMs": 0.399,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 346,
+          "netSavingsPercent": 23.04,
+          "compressionMs": 0.267,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "deep-20",
+      "datasetFamily": "deep-nesting",
+      "recordCount": 0,
+      "model": "openai/gpt-4o",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 229,
+      "winner": "tron",
+      "winnerVersion": "1.0.0+spec.2025-11-22",
+      "bypassed": false,
+      "netTokensSaved": 17,
+      "netSavingsPercent": 7.42,
+      "instructionTokens": 60,
+      "compressionMs": 1.702,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 17,
+          "netSavingsPercent": 7.42,
+          "compressionMs": 0.055,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -106,
+          "netSavingsPercent": -46.29,
+          "compressionMs": 0.235,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "deep-20",
+      "datasetFamily": "deep-nesting",
+      "recordCount": 0,
+      "model": "openai/gpt-4.1",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 229,
+      "winner": "tron",
+      "winnerVersion": "1.0.0+spec.2025-11-22",
+      "bypassed": false,
+      "netTokensSaved": 17,
+      "netSavingsPercent": 7.42,
+      "instructionTokens": 60,
+      "compressionMs": 1.248,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 17,
+          "netSavingsPercent": 7.42,
+          "compressionMs": 0.061,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -106,
+          "netSavingsPercent": -46.29,
+          "compressionMs": 0.175,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "deep-20",
+      "datasetFamily": "deep-nesting",
+      "recordCount": 0,
+      "model": "openai/gpt-3.5-turbo",
+      "tokenizer": "cl100k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 230,
+      "winner": "tron",
+      "winnerVersion": "1.0.0+spec.2025-11-22",
+      "bypassed": false,
+      "netTokensSaved": 16,
+      "netSavingsPercent": 6.96,
+      "instructionTokens": 60,
+      "compressionMs": 1.486,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 16,
+          "netSavingsPercent": 6.96,
+          "compressionMs": 0.052,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -110,
+          "netSavingsPercent": -47.83,
+          "compressionMs": 0.186,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "deep-20",
+      "datasetFamily": "deep-nesting",
+      "recordCount": 0,
+      "model": "anthropic/claude-sonnet-4",
+      "tokenizer": "o200k_base-approx-for-anthropic",
+      "tokenizerExact": false,
+      "baselineTokens": 229,
+      "winner": "tron",
+      "winnerVersion": "1.0.0+spec.2025-11-22",
+      "bypassed": false,
+      "netTokensSaved": 17,
+      "netSavingsPercent": 7.42,
+      "instructionTokens": 60,
+      "compressionMs": 1.266,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": 17,
+          "netSavingsPercent": 7.42,
+          "compressionMs": 0.05,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -106,
+          "netSavingsPercent": -46.29,
+          "compressionMs": 0.206,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "unique-keys-50",
+      "datasetFamily": "high-cardinality",
+      "recordCount": 50,
+      "model": "openai/gpt-4o",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 653,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 10.447,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -9.19,
+          "compressionMs": 0.188,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -247,
+          "netSavingsPercent": -37.83,
+          "compressionMs": 0.425,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": -9915,
+          "netSavingsPercent": -1518.38,
+          "compressionMs": 0.915,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "unique-keys-50",
+      "datasetFamily": "high-cardinality",
+      "recordCount": 50,
+      "model": "openai/gpt-4.1",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 653,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 4.536,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -9.19,
+          "compressionMs": 0.166,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -247,
+          "netSavingsPercent": -37.83,
+          "compressionMs": 0.44,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": -9915,
+          "netSavingsPercent": -1518.38,
+          "compressionMs": 0.912,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "unique-keys-50",
+      "datasetFamily": "high-cardinality",
+      "recordCount": 50,
+      "model": "openai/gpt-3.5-turbo",
+      "tokenizer": "cl100k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 653,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 8.626,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -9.19,
+          "compressionMs": 0.17,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -247,
+          "netSavingsPercent": -37.83,
+          "compressionMs": 0.279,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": -9914,
+          "netSavingsPercent": -1518.22,
+          "compressionMs": 0.915,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "unique-keys-50",
+      "datasetFamily": "high-cardinality",
+      "recordCount": 50,
+      "model": "anthropic/claude-sonnet-4",
+      "tokenizer": "o200k_base-approx-for-anthropic",
+      "tokenizerExact": false,
+      "baselineTokens": 653,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 4.606,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -9.19,
+          "compressionMs": 0.166,
+          "rejectedReason": null
+        },
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -247,
+          "netSavingsPercent": -37.83,
+          "compressionMs": 0.279,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": true,
+          "netTokensSaved": -9915,
+          "netSavingsPercent": -1518.38,
+          "compressionMs": 1.189,
+          "rejectedReason": null
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "tiny-object",
+      "datasetFamily": "control",
+      "recordCount": 0,
+      "model": "openai/gpt-4o",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 9,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 0.281,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -47,
+          "netSavingsPercent": -522.22,
+          "compressionMs": 0.03,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -666.67,
+          "compressionMs": 0.011,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "tiny-object",
+      "datasetFamily": "control",
+      "recordCount": 0,
+      "model": "openai/gpt-4.1",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 9,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 0.233,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -47,
+          "netSavingsPercent": -522.22,
+          "compressionMs": 0.016,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -666.67,
+          "compressionMs": 0.01,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "tiny-object",
+      "datasetFamily": "control",
+      "recordCount": 0,
+      "model": "openai/gpt-3.5-turbo",
+      "tokenizer": "cl100k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 9,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 0.215,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -47,
+          "netSavingsPercent": -522.22,
+          "compressionMs": 0.013,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -666.67,
+          "compressionMs": 0.008,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "tiny-object",
+      "datasetFamily": "control",
+      "recordCount": 0,
+      "model": "anthropic/claude-sonnet-4",
+      "tokenizer": "o200k_base-approx-for-anthropic",
+      "tokenizerExact": false,
+      "baselineTokens": 9,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 0.212,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -47,
+          "netSavingsPercent": -522.22,
+          "compressionMs": 0.011,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -666.67,
+          "compressionMs": 0.009,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "single-record",
+      "datasetFamily": "control",
+      "recordCount": 1,
+      "model": "openai/gpt-4o",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 18,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 0.393,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -49,
+          "netSavingsPercent": -272.22,
+          "compressionMs": 0.039,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -333.33,
+          "compressionMs": 0.013,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "single-record",
+      "datasetFamily": "control",
+      "recordCount": 1,
+      "model": "openai/gpt-4.1",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 18,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 0.266,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -49,
+          "netSavingsPercent": -272.22,
+          "compressionMs": 0.029,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -333.33,
+          "compressionMs": 0.011,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "single-record",
+      "datasetFamily": "control",
+      "recordCount": 1,
+      "model": "openai/gpt-3.5-turbo",
+      "tokenizer": "cl100k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 18,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 0.34,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -49,
+          "netSavingsPercent": -272.22,
+          "compressionMs": 0.026,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -333.33,
+          "compressionMs": 0.011,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "single-record",
+      "datasetFamily": "control",
+      "recordCount": 1,
+      "model": "anthropic/claude-sonnet-4",
+      "tokenizer": "o200k_base-approx-for-anthropic",
+      "tokenizerExact": false,
+      "baselineTokens": 18,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 0.336,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -49,
+          "netSavingsPercent": -272.22,
+          "compressionMs": 0.023,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -333.33,
+          "compressionMs": 0.011,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "one-long-string",
+      "datasetFamily": "control",
+      "recordCount": 0,
+      "model": "openai/gpt-4o",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 804,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 1.072,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -48,
+          "netSavingsPercent": -5.97,
+          "compressionMs": 0.114,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -7.46,
+          "compressionMs": 0.027,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "one-long-string",
+      "datasetFamily": "control",
+      "recordCount": 0,
+      "model": "openai/gpt-4.1",
+      "tokenizer": "o200k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 804,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 1.713,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -48,
+          "netSavingsPercent": -5.97,
+          "compressionMs": 0.031,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -7.46,
+          "compressionMs": 0.047,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "one-long-string",
+      "datasetFamily": "control",
+      "recordCount": 0,
+      "model": "openai/gpt-3.5-turbo",
+      "tokenizer": "cl100k_base",
+      "tokenizerExact": true,
+      "baselineTokens": 804,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 0.868,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -48,
+          "netSavingsPercent": -5.97,
+          "compressionMs": 0.058,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -7.46,
+          "compressionMs": 0.02,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    },
+    {
+      "dataset": "one-long-string",
+      "datasetFamily": "control",
+      "recordCount": 0,
+      "model": "anthropic/claude-sonnet-4",
+      "tokenizer": "o200k_base-approx-for-anthropic",
+      "tokenizerExact": false,
+      "baselineTokens": 804,
+      "winner": "compact-json",
+      "winnerVersion": "1.0.0",
+      "bypassed": true,
+      "netTokensSaved": 0,
+      "netSavingsPercent": 0,
+      "instructionTokens": 0,
+      "compressionMs": 0.805,
+      "roundTripVerified": true,
+      "candidates": [
+        {
+          "id": "toon",
+          "eligible": true,
+          "netTokensSaved": -48,
+          "netSavingsPercent": -5.97,
+          "compressionMs": 0.026,
+          "rejectedReason": null
+        },
+        {
+          "id": "tron",
+          "eligible": true,
+          "netTokensSaved": -60,
+          "netSavingsPercent": -7.46,
+          "compressionMs": 0.02,
+          "rejectedReason": null
+        },
+        {
+          "id": "csv-schema",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "A tabular layout needs at least two records to amortize its header."
+        },
+        {
+          "id": "yaml",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        },
+        {
+          "id": "markdown-table",
+          "eligible": false,
+          "netTokensSaved": null,
+          "netSavingsPercent": null,
+          "compressionMs": null,
+          "rejectedReason": "This adapter is lossy and the request required a lossless result. Lossy optimization must be opted into explicitly."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "totalCells": 56,
+    "bypassRate": "16/56",
+    "winnerDistribution": {
+      "csv-schema": 28,
+      "tron": 12,
+      "compact-json": 16
+    },
+    "medianNetSavingsPercentWhenTransformed": 29.29,
+    "maxNetSavingsPercent": 45.64,
+    "minNetSavingsPercent": 6.96,
+    "allRoundTripsVerified": true
+  }
+}
