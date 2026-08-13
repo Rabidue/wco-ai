@@ -1,6 +1,16 @@
-import { Deadline, HOSTILE_KEYS, isJsonPrimitive, isPlainObject } from './guards.js';
-import { WCOLimitError } from './types.js';
-import type { AdapterCategory, InputProfile, PayloadShape, ResourceLimits } from './types.js';
+import {
+  Deadline,
+  HOSTILE_KEYS,
+  isJsonPrimitive,
+  isPlainObject,
+} from "./guards.js";
+import { WCOLimitError } from "./types.js";
+import type {
+  AdapterCategory,
+  InputProfile,
+  PayloadShape,
+  ResourceLimits,
+} from "./types.js";
 
 /** Characters that make a value risky inside delimiter-based formats. */
 const DELIMITER_RISK = /[,\t;|:"'\\\r\n]/;
@@ -23,15 +33,27 @@ interface WalkState {
  * node-count and depth limits during the walk so a hostile payload cannot make
  * the profiler itself the denial-of-service vector.
  */
-function walk(value: unknown, depth: number, state: WalkState, limits: ResourceLimits, deadline: Deadline): void {
+function walk(
+  value: unknown,
+  depth: number,
+  state: WalkState,
+  limits: ResourceLimits,
+  deadline: Deadline,
+): void {
   deadline.check();
   state.nodeCount += 1;
   if (state.nodeCount > limits.maxNodes) {
-    throw new WCOLimitError('too-many-nodes', 'Input exceeded the maximum node count.');
+    throw new WCOLimitError(
+      "too-many-nodes",
+      "Input exceeded the maximum node count.",
+    );
   }
   if (depth > state.maxDepth) state.maxDepth = depth;
   if (depth > limits.maxDepth) {
-    throw new WCOLimitError('too-deep', 'Input exceeded the maximum nesting depth.');
+    throw new WCOLimitError(
+      "too-deep",
+      "Input exceeded the maximum nesting depth.",
+    );
   }
 
   if (Array.isArray(value)) {
@@ -50,14 +72,15 @@ function walk(value: unknown, depth: number, state: WalkState, limits: ResourceL
 
   state.totalLeaves += 1;
 
-  if (typeof value === 'string') {
-    if (value.length > state.longestStringLength) state.longestStringLength = value.length;
+  if (typeof value === "string") {
+    if (value.length > state.longestStringLength)
+      state.longestStringLength = value.length;
     if (DELIMITER_RISK.test(value)) state.hasDelimiterRisk = true;
-    if (value.includes('\n') || value.includes('\r')) state.hasNewlines = true;
+    if (value.includes("\n") || value.includes("\r")) state.hasNewlines = true;
     return;
   }
 
-  if (typeof value === 'number') {
+  if (typeof value === "number") {
     if (!Number.isFinite(value)) state.hasNonJsonValues = true;
     else {
       state.numericLeaves += 1;
@@ -66,42 +89,52 @@ function walk(value: unknown, depth: number, state: WalkState, limits: ResourceL
     return;
   }
 
-  if (value === null || typeof value === 'boolean') return;
+  if (value === null || typeof value === "boolean") return;
 
   // bigint, symbol, function, undefined, Date, Map, Set, class instances.
   state.hasNonJsonValues = true;
 }
 
 /** Classify the top-level structural shape of a value. */
-function classifyShape(value: unknown, uniformKeys: boolean, flatRecords: boolean): PayloadShape {
+function classifyShape(
+  value: unknown,
+  uniformKeys: boolean,
+  flatRecords: boolean,
+): PayloadShape {
   if (Array.isArray(value)) {
-    if (value.length === 0) return 'empty';
+    if (value.length === 0) return "empty";
     const allObjects = value.every((v) => isPlainObject(v));
     if (allObjects) {
-      return uniformKeys && flatRecords ? 'uniform-object-array' : 'mixed-object-array';
+      return uniformKeys && flatRecords
+        ? "uniform-object-array"
+        : "mixed-object-array";
     }
-    if (value.every((v) => isJsonPrimitive(v))) return 'primitive-array';
-    return 'mixed-object-array';
+    if (value.every((v) => isJsonPrimitive(v))) return "primitive-array";
+    return "mixed-object-array";
   }
   if (isPlainObject(value)) {
     const keys = Object.keys(value);
-    if (keys.length === 0) return 'empty';
+    if (keys.length === 0) return "empty";
     const nested = keys.some((k) => {
       const v = value[k];
       return Array.isArray(v) || isPlainObject(v);
     });
-    return nested ? 'nested-object' : 'flat-object';
+    return nested ? "nested-object" : "flat-object";
   }
-  if (typeof value === 'string') return 'text';
-  return 'scalar';
+  if (typeof value === "string") return "text";
+  return "scalar";
 }
 
 /**
  * Find the record array a tabular adapter would target. Handles both a bare
  * array and the very common `{ items: [...] }` single-key wrapper.
  */
-export function findRecordArray(value: unknown): Record<string, unknown>[] | null {
-  const candidate = Array.isArray(value) ? value : unwrapSingleArrayProperty(value);
+export function findRecordArray(
+  value: unknown,
+): Record<string, unknown>[] | null {
+  const candidate = Array.isArray(value)
+    ? value
+    : unwrapSingleArrayProperty(value);
   if (!candidate || candidate.length === 0) return null;
   if (!candidate.every((item) => isPlainObject(item))) return null;
   return candidate as Record<string, unknown>[];
@@ -122,7 +155,7 @@ function unwrapSingleArrayProperty(value: unknown): unknown[] | null {
 export function profileInput(
   value: unknown,
   limits: ResourceLimits,
-  options: { category?: AdapterCategory; baselineCharacters: number } ,
+  options: { category?: AdapterCategory; baselineCharacters: number },
 ): InputProfile {
   const deadline = new Deadline(limits.cpuDeadlineMs);
   const state: WalkState = {
@@ -169,11 +202,14 @@ export function profileInput(
   }
 
   const category: AdapterCategory =
-    options.category ?? (typeof value === 'string' ? 'text' : 'structured');
+    options.category ?? (typeof value === "string" ? "text" : "structured");
 
   return Object.freeze({
     category,
-    shape: category === 'text' ? 'text' : classifyShape(value, uniformKeys, flatRecords),
+    shape:
+      category === "text"
+        ? "text"
+        : classifyShape(value, uniformKeys, flatRecords),
     baselineCharacters: options.baselineCharacters,
     nodeCount: state.nodeCount,
     maxDepth: state.maxDepth,
@@ -187,6 +223,7 @@ export function profileInput(
     hasNegativeZero: state.hasNegativeZero,
     hasHostileKeys: state.hasHostileKeys,
     longestStringLength: state.longestStringLength,
-    numericLeafRatio: state.totalLeaves === 0 ? 0 : state.numericLeaves / state.totalLeaves,
+    numericLeafRatio:
+      state.totalLeaves === 0 ? 0 : state.numericLeaves / state.totalLeaves,
   });
 }

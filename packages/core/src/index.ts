@@ -14,13 +14,13 @@
  * console.log(result.output);
  * ```
  */
-import { resolveLimits, WCOParseError } from '@wco-ai/adapter-sdk';
-import type { AdapterOptions, TargetProfile } from '@wco-ai/adapter-sdk';
-import { profileInput } from '@wco-ai/adapter-sdk';
-import { findEntry, listRegistry } from './adapters/index.js';
-import { analyze, compare, optimize } from './router.js';
-import { resolveTokenizer } from './tokenizer/index.js';
-import type { CompressionResult, OptimizeOptions } from './types.js';
+import { resolveLimits, WCOParseError } from "@wco-ai/adapter-sdk";
+import type { AdapterOptions, TargetProfile } from "@wco-ai/adapter-sdk";
+import { profileInput } from "@wco-ai/adapter-sdk";
+import { findEntry, listRegistry } from "./adapters/index.js";
+import { analyze, compare, optimize } from "./router.js";
+import { resolveTokenizer } from "./tokenizer/index.js";
+import type { CompressionResult, OptimizeOptions } from "./types.js";
 
 /** Options for reversing a transformation. */
 export interface DecompressOptions {
@@ -29,7 +29,7 @@ export interface DecompressOptions {
   /** Expected adapter version. When supplied and mismatched, the call is refused. */
   version?: string;
   model?: string;
-  limits?: OptimizeOptions['limits'];
+  limits?: OptimizeOptions["limits"];
 }
 
 /**
@@ -39,22 +39,27 @@ export interface DecompressOptions {
  * format, because guessing wrong on untrusted text is how parsers become attack
  * surfaces.
  */
-export async function decompress(text: string, options: DecompressOptions): Promise<unknown> {
+export async function decompress(
+  text: string,
+  options: DecompressOptions,
+): Promise<unknown> {
   const entry = findEntry(options.adapter);
   if (!entry) {
-    throw new WCOParseError('Unknown adapter. WCO only decodes formats in its compiled allowlist.');
+    throw new WCOParseError(
+      "Unknown adapter. WCO only decodes formats in its compiled allowlist.",
+    );
   }
   if (!entry.enabled) {
-    throw new WCOParseError('That adapter is currently disabled.');
+    throw new WCOParseError("That adapter is currently disabled.");
   }
   if (options.version && options.version !== entry.adapter.version) {
     throw new WCOParseError(
-      'Adapter version mismatch. Refusing to decode text produced by a different version.',
+      "Adapter version mismatch. Refusing to decode text produced by a different version.",
     );
   }
   const decoder = entry.adapter.decompress;
-  if (typeof decoder !== 'function') {
-    throw new WCOParseError('That adapter is not reversible.');
+  if (typeof decoder !== "function") {
+    throw new WCOParseError("That adapter is not reversible.");
   }
 
   const limits = resolveLimits(options.limits);
@@ -62,13 +67,16 @@ export async function decompress(text: string, options: DecompressOptions): Prom
   const target: TargetProfile = {
     model: options.model,
     tokenizer: tokenizer.descriptor,
-    allowedLoss: 'lossless',
-    objective: 'balanced',
+    allowedLoss: "lossless",
+    objective: "balanced",
   };
   const adapterOptions: AdapterOptions = {
     // The profile describes the *encoded* text here, which decoders do not read,
     // but the contract requires one.
-    profile: profileInput(text, limits, { category: 'text', baselineCharacters: text.length }),
+    profile: profileInput(text, limits, {
+      category: "text",
+      baselineCharacters: text.length,
+    }),
     target,
     limits,
   };
@@ -116,7 +124,9 @@ export function listCompressors(): CompressorInfo[] {
     browserSafe: entry.adapter.capabilities.browserSafe,
     deterministic: entry.adapter.capabilities.deterministic,
     autoEligible:
-      entry.enabled && (entry.adapter.status === 'stable' || entry.adapter.status === 'beta') && entry.adapter.loss === 'lossless',
+      entry.enabled &&
+      (entry.adapter.status === "stable" || entry.adapter.status === "beta") &&
+      entry.adapter.loss === "lossless",
     lastVerified: entry.lastVerified,
     evidence: entry.evidence,
     maturityRationale: entry.maturityRationale,
@@ -133,9 +143,13 @@ export function listCompressors(): CompressorInfo[] {
  */
 export async function compress(
   value: unknown,
-  options: Omit<OptimizeOptions, 'allowedLoss' | 'kind'> = {},
+  options: Omit<OptimizeOptions, "allowedLoss" | "kind"> = {},
 ): Promise<CompressionResult> {
-  return optimize(value, { ...options, kind: 'structured', allowedLoss: 'lossless' });
+  return optimize(value, {
+    ...options,
+    kind: "structured",
+    allowedLoss: "lossless",
+  });
 }
 
 /** The WCO facade, matching the documented developer experience. */
@@ -149,7 +163,7 @@ export const wco = {
 } as const;
 
 export { analyze, compare, optimize };
-export { listRegistry, findEntry } from './adapters/index.js';
+export { listRegistry, findEntry } from "./adapters/index.js";
 export {
   compactJsonAdapter,
   csvSchemaAdapter,
@@ -157,10 +171,22 @@ export {
   toonAdapter,
   tronAdapter,
   yamlAdapter,
-} from './adapters/index.js';
-export { listModels, findModel, resolveTokenizer, preloadEncodings, MODEL_REGISTRY } from './tokenizer/index.js';
-export type { ModelTokenizerEntry, Tokenizer, EncodingId } from './tokenizer/index.js';
-export * from './types.js';
+} from "./adapters/index.js";
+export {
+  listModels,
+  findModel,
+  resolveTokenizer,
+  preloadEncodings,
+  MODEL_REGISTRY,
+} from "./tokenizer/index.js";
+export type {
+  ModelTokenizerEntry,
+  Tokenizer,
+  EncodingId,
+} from "./tokenizer/index.js";
+export * from "./cache/index.js";
+export * from "./agent/index.js";
+export * from "./types.js";
 export type {
   AdapterCategory,
   InputProfile,
@@ -171,5 +197,9 @@ export type {
   SupportResult,
   TokenizerDescriptor,
   WCOAdapter,
-} from '@wco-ai/adapter-sdk';
-export { WCOLimitError, WCOParseError, DEFAULT_LIMITS } from '@wco-ai/adapter-sdk';
+} from "@wco-ai/adapter-sdk";
+export {
+  WCOLimitError,
+  WCOParseError,
+  DEFAULT_LIMITS,
+} from "@wco-ai/adapter-sdk";

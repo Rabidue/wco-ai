@@ -7,10 +7,15 @@
  * the substitution in the tokenizer id so no caller can mistake the number for
  * ground truth. A character heuristic is never presented as an exact count.
  */
-import type { TokenizerDescriptor } from '@wco-ai/adapter-sdk';
+import type { TokenizerDescriptor } from "@wco-ai/adapter-sdk";
 
 /** Encodings shipped by `gpt-tokenizer`, loaded lazily per encoding. */
-export type EncodingId = 'o200k_base' | 'o200k_harmony' | 'cl100k_base' | 'p50k_base' | 'r50k_base';
+export type EncodingId =
+  | "o200k_base"
+  | "o200k_harmony"
+  | "cl100k_base"
+  | "p50k_base"
+  | "r50k_base";
 
 /** A resolved tokenizer able to count tokens for a string. */
 export interface Tokenizer {
@@ -32,20 +37,30 @@ async function loadEncoder(encoding: EncodingId): Promise<EncodeFn> {
 
   let mod: { encode: EncodeFn };
   switch (encoding) {
-    case 'o200k_base':
-      mod = (await import('gpt-tokenizer/encoding/o200k_base')) as unknown as { encode: EncodeFn };
+    case "o200k_base":
+      mod = (await import("gpt-tokenizer/encoding/o200k_base")) as unknown as {
+        encode: EncodeFn;
+      };
       break;
-    case 'o200k_harmony':
-      mod = (await import('gpt-tokenizer/encoding/o200k_harmony')) as unknown as { encode: EncodeFn };
+    case "o200k_harmony":
+      mod = (await import(
+        "gpt-tokenizer/encoding/o200k_harmony"
+      )) as unknown as { encode: EncodeFn };
       break;
-    case 'cl100k_base':
-      mod = (await import('gpt-tokenizer/encoding/cl100k_base')) as unknown as { encode: EncodeFn };
+    case "cl100k_base":
+      mod = (await import("gpt-tokenizer/encoding/cl100k_base")) as unknown as {
+        encode: EncodeFn;
+      };
       break;
-    case 'p50k_base':
-      mod = (await import('gpt-tokenizer/encoding/p50k_base')) as unknown as { encode: EncodeFn };
+    case "p50k_base":
+      mod = (await import("gpt-tokenizer/encoding/p50k_base")) as unknown as {
+        encode: EncodeFn;
+      };
       break;
-    case 'r50k_base':
-      mod = (await import('gpt-tokenizer/encoding/r50k_base')) as unknown as { encode: EncodeFn };
+    case "r50k_base":
+      mod = (await import("gpt-tokenizer/encoding/r50k_base")) as unknown as {
+        encode: EncodeFn;
+      };
       break;
     default: {
       const exhaustive: never = encoding;
@@ -89,196 +104,200 @@ export interface ModelTokenizerEntry {
 export const MODEL_REGISTRY: readonly ModelTokenizerEntry[] = Object.freeze([
   // ---- OpenAI: exact ----
   {
-    model: 'openai/gpt-4o',
-    label: 'GPT-4o',
-    provider: 'OpenAI',
-    encoding: 'o200k_base',
+    model: "openai/gpt-4o",
+    label: "GPT-4o",
+    provider: "OpenAI",
+    encoding: "o200k_base",
     exact: true,
     contextWindow: 128_000,
   },
   {
-    model: 'openai/gpt-4o-mini',
-    label: 'GPT-4o mini',
-    provider: 'OpenAI',
-    encoding: 'o200k_base',
+    model: "openai/gpt-4o-mini",
+    label: "GPT-4o mini",
+    provider: "OpenAI",
+    encoding: "o200k_base",
     exact: true,
     contextWindow: 128_000,
   },
   {
-    model: 'openai/gpt-4.1',
-    label: 'GPT-4.1',
-    provider: 'OpenAI',
-    encoding: 'o200k_base',
+    model: "openai/gpt-4.1",
+    label: "GPT-4.1",
+    provider: "OpenAI",
+    encoding: "o200k_base",
     exact: true,
     contextWindow: 1_047_576,
   },
   {
-    model: 'openai/gpt-4.1-mini',
-    label: 'GPT-4.1 mini',
-    provider: 'OpenAI',
-    encoding: 'o200k_base',
+    model: "openai/gpt-4.1-mini",
+    label: "GPT-4.1 mini",
+    provider: "OpenAI",
+    encoding: "o200k_base",
     exact: true,
     contextWindow: 1_047_576,
   },
   {
-    model: 'openai/gpt-4.1-nano',
-    label: 'GPT-4.1 nano',
-    provider: 'OpenAI',
-    encoding: 'o200k_base',
+    model: "openai/gpt-4.1-nano",
+    label: "GPT-4.1 nano",
+    provider: "OpenAI",
+    encoding: "o200k_base",
     exact: true,
     contextWindow: 1_047_576,
   },
   {
-    model: 'openai/gpt-4-turbo',
-    label: 'GPT-4 Turbo',
-    provider: 'OpenAI',
-    encoding: 'cl100k_base',
+    model: "openai/gpt-4-turbo",
+    label: "GPT-4 Turbo",
+    provider: "OpenAI",
+    encoding: "cl100k_base",
     exact: true,
     contextWindow: 128_000,
   },
   {
-    model: 'openai/gpt-3.5-turbo',
-    label: 'GPT-3.5 Turbo',
-    provider: 'OpenAI',
-    encoding: 'cl100k_base',
+    model: "openai/gpt-3.5-turbo",
+    label: "GPT-3.5 Turbo",
+    provider: "OpenAI",
+    encoding: "cl100k_base",
     exact: true,
     contextWindow: 16_385,
   },
   {
-    model: 'openai/o3',
-    label: 'o3',
-    provider: 'OpenAI',
-    encoding: 'o200k_base',
+    model: "openai/o3",
+    label: "o3",
+    provider: "OpenAI",
+    encoding: "o200k_base",
     exact: true,
     contextWindow: 200_000,
   },
   {
-    model: 'openai/o4-mini',
-    label: 'o4-mini',
-    provider: 'OpenAI',
-    encoding: 'o200k_base',
+    model: "openai/o4-mini",
+    label: "o4-mini",
+    provider: "OpenAI",
+    encoding: "o200k_base",
     exact: true,
     contextWindow: 200_000,
   },
   {
-    model: 'openai/gpt-oss-120b',
-    label: 'gpt-oss-120b',
-    provider: 'OpenAI',
-    encoding: 'o200k_harmony',
+    model: "openai/gpt-oss-120b",
+    label: "gpt-oss-120b",
+    provider: "OpenAI",
+    encoding: "o200k_harmony",
     exact: true,
     contextWindow: 131_072,
   },
 
   // ---- Non-OpenAI: approximations, clearly labeled ----
   {
-    model: 'anthropic/claude-opus-4',
-    label: 'Claude Opus 4',
-    provider: 'Anthropic',
-    encoding: 'o200k_base',
+    model: "anthropic/claude-opus-4",
+    label: "Claude Opus 4",
+    provider: "Anthropic",
+    encoding: "o200k_base",
     exact: false,
     contextWindow: 200_000,
     approximationNote:
-      'Anthropic does not publish a vendorable tokenizer. Counted with o200k_base as an approximation.',
+      "Anthropic does not publish a vendorable tokenizer. Counted with o200k_base as an approximation.",
   },
   {
-    model: 'anthropic/claude-sonnet-4',
-    label: 'Claude Sonnet 4',
-    provider: 'Anthropic',
-    encoding: 'o200k_base',
+    model: "anthropic/claude-sonnet-4",
+    label: "Claude Sonnet 4",
+    provider: "Anthropic",
+    encoding: "o200k_base",
     exact: false,
     contextWindow: 200_000,
     approximationNote:
-      'Anthropic does not publish a vendorable tokenizer. Counted with o200k_base as an approximation.',
+      "Anthropic does not publish a vendorable tokenizer. Counted with o200k_base as an approximation.",
   },
   {
-    model: 'anthropic/claude-haiku-3-5',
-    label: 'Claude Haiku 3.5',
-    provider: 'Anthropic',
-    encoding: 'o200k_base',
+    model: "anthropic/claude-haiku-3-5",
+    label: "Claude Haiku 3.5",
+    provider: "Anthropic",
+    encoding: "o200k_base",
     exact: false,
     contextWindow: 200_000,
     approximationNote:
-      'Anthropic does not publish a vendorable tokenizer. Counted with o200k_base as an approximation.',
+      "Anthropic does not publish a vendorable tokenizer. Counted with o200k_base as an approximation.",
   },
   {
-    model: 'google/gemini-2-5-pro',
-    label: 'Gemini 2.5 Pro',
-    provider: 'Google',
-    encoding: 'o200k_base',
+    model: "google/gemini-2-5-pro",
+    label: "Gemini 2.5 Pro",
+    provider: "Google",
+    encoding: "o200k_base",
     exact: false,
     contextWindow: 1_048_576,
     approximationNote:
-      'Gemini uses a SentencePiece vocabulary that requires a server call to count exactly. Counted with o200k_base as an approximation.',
+      "Gemini uses a SentencePiece vocabulary that requires a server call to count exactly. Counted with o200k_base as an approximation.",
   },
   {
-    model: 'google/gemini-2-5-flash',
-    label: 'Gemini 2.5 Flash',
-    provider: 'Google',
-    encoding: 'o200k_base',
+    model: "google/gemini-2-5-flash",
+    label: "Gemini 2.5 Flash",
+    provider: "Google",
+    encoding: "o200k_base",
     exact: false,
     contextWindow: 1_048_576,
     approximationNote:
-      'Gemini uses a SentencePiece vocabulary that requires a server call to count exactly. Counted with o200k_base as an approximation.',
+      "Gemini uses a SentencePiece vocabulary that requires a server call to count exactly. Counted with o200k_base as an approximation.",
   },
   {
-    model: 'deepseek/deepseek-v3',
-    label: 'DeepSeek V3',
-    provider: 'DeepSeek',
-    encoding: 'cl100k_base',
+    model: "deepseek/deepseek-v3",
+    label: "DeepSeek V3",
+    provider: "DeepSeek",
+    encoding: "cl100k_base",
     exact: false,
     contextWindow: 64_000,
     approximationNote:
-      'DeepSeek ships a Python-only tokenizer. Counted with cl100k_base as an approximation.',
+      "DeepSeek ships a Python-only tokenizer. Counted with cl100k_base as an approximation.",
   },
   {
-    model: 'deepseek/deepseek-r1',
-    label: 'DeepSeek R1',
-    provider: 'DeepSeek',
-    encoding: 'cl100k_base',
+    model: "deepseek/deepseek-r1",
+    label: "DeepSeek R1",
+    provider: "DeepSeek",
+    encoding: "cl100k_base",
     exact: false,
     contextWindow: 64_000,
     approximationNote:
-      'DeepSeek ships a Python-only tokenizer. Counted with cl100k_base as an approximation.',
+      "DeepSeek ships a Python-only tokenizer. Counted with cl100k_base as an approximation.",
   },
   {
-    model: 'meta/llama-3-3-70b',
-    label: 'Llama 3.3 70B',
-    provider: 'Meta',
-    encoding: 'cl100k_base',
+    model: "meta/llama-3-3-70b",
+    label: "Llama 3.3 70B",
+    provider: "Meta",
+    encoding: "cl100k_base",
     exact: false,
     contextWindow: 128_000,
     approximationNote:
-      'Llama 3 uses a 128k TikToken vocabulary WCO does not vendor. Counted with cl100k_base as an approximation.',
+      "Llama 3 uses a 128k TikToken vocabulary WCO does not vendor. Counted with cl100k_base as an approximation.",
   },
   {
-    model: 'mistral/mistral-large',
-    label: 'Mistral Large',
-    provider: 'Mistral',
-    encoding: 'cl100k_base',
+    model: "mistral/mistral-large",
+    label: "Mistral Large",
+    provider: "Mistral",
+    encoding: "cl100k_base",
     exact: false,
     contextWindow: 128_000,
     approximationNote:
-      'Mistral uses Tekken/SentencePiece vocabularies WCO does not vendor. Counted with cl100k_base as an approximation.',
+      "Mistral uses Tekken/SentencePiece vocabularies WCO does not vendor. Counted with cl100k_base as an approximation.",
   },
   {
-    model: 'qwen/qwen-2-5-72b',
-    label: 'Qwen 2.5 72B',
-    provider: 'Alibaba',
-    encoding: 'cl100k_base',
+    model: "qwen/qwen-2-5-72b",
+    label: "Qwen 2.5 72B",
+    provider: "Alibaba",
+    encoding: "cl100k_base",
     exact: false,
     contextWindow: 131_072,
     approximationNote:
-      'Qwen ships a Python-only tokenizer. Counted with cl100k_base as an approximation.',
+      "Qwen ships a Python-only tokenizer. Counted with cl100k_base as an approximation.",
   },
 ]);
 
-const REGISTRY_BY_MODEL = new Map(MODEL_REGISTRY.map((entry) => [entry.model, entry]));
+const REGISTRY_BY_MODEL = new Map(
+  MODEL_REGISTRY.map((entry) => [entry.model, entry]),
+);
 
 /** Package version of the vendored tokenizer implementation, pinned in package.json. */
-export const TOKENIZER_IMPL_VERSION = 'gpt-tokenizer@3.4.0';
+export const TOKENIZER_IMPL_VERSION = "gpt-tokenizer@3.4.0";
 
 /** Look up a model entry. Returns undefined for unknown models. */
-export function findModel(model: string | undefined): ModelTokenizerEntry | undefined {
+export function findModel(
+  model: string | undefined,
+): ModelTokenizerEntry | undefined {
   if (!model) return undefined;
   return REGISTRY_BY_MODEL.get(model);
 }
@@ -314,9 +333,10 @@ export function heuristicCount(text: string): number {
 
 /** The descriptor for the heuristic estimator. */
 export const HEURISTIC_DESCRIPTOR: TokenizerDescriptor = Object.freeze({
-  id: 'heuristic-chars-v1',
-  version: '1',
+  id: "heuristic-chars-v1",
+  version: "1",
   exact: false,
+  note: "No model was specified, or its encoding could not be loaded, so this is a character-based estimate rather than a token count. Choose a model for an exact or provider-approximated count.",
 });
 
 /** A tokenizer that never touches a vocabulary; always an estimate. */
@@ -339,9 +359,14 @@ export async function resolveTokenizer(model?: string): Promise<Tokenizer> {
   try {
     const encode = await loadEncoder(entry.encoding);
     const descriptor: TokenizerDescriptor = {
-      id: entry.exact ? entry.encoding : `${entry.encoding}-approx-for-${entry.provider.toLowerCase()}`,
+      id: entry.exact
+        ? entry.encoding
+        : `${entry.encoding}-approx-for-${entry.provider.toLowerCase()}`,
       version: TOKENIZER_IMPL_VERSION,
       exact: entry.exact,
+      // An estimate must always travel with the reason it is an estimate,
+      // otherwise a caller has no way to know which substitution was made.
+      ...(entry.exact ? {} : { note: entry.approximationNote }),
     };
     return {
       descriptor,
@@ -365,15 +390,20 @@ export function resolveTokenizerSync(model?: string): Tokenizer {
   if (!encode) return heuristicTokenizer;
   return {
     descriptor: {
-      id: entry.exact ? entry.encoding : `${entry.encoding}-approx-for-${entry.provider.toLowerCase()}`,
+      id: entry.exact
+        ? entry.encoding
+        : `${entry.encoding}-approx-for-${entry.provider.toLowerCase()}`,
       version: TOKENIZER_IMPL_VERSION,
       exact: entry.exact,
+      ...(entry.exact ? {} : { note: entry.approximationNote }),
     },
     count: (text: string) => (text.length === 0 ? 0 : encode(text).length),
   };
 }
 
 /** Warm a set of encodings so later synchronous counts are exact. */
-export async function preloadEncodings(encodings: readonly EncodingId[]): Promise<void> {
+export async function preloadEncodings(
+  encodings: readonly EncodingId[],
+): Promise<void> {
   await Promise.all(encodings.map((encoding) => loadEncoder(encoding)));
 }

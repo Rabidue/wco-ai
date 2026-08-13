@@ -13,7 +13,7 @@ payload is already the cheapest safe option, WCO says so and changes nothing.
 ## The problem with format benchmarks
 
 Most token-saving comparisons measure the wrong thing. They compare a compact
-format against *pretty-printed* JSON, report the gross difference, and omit the
+format against _pretty-printed_ JSON, report the gross difference, and omit the
 tokens spent instructing the model how to read the new format. Both choices
 inflate the result, sometimes by enough to reverse the conclusion.
 
@@ -25,12 +25,12 @@ the round trip. The numbers come out lower and they hold up.
 From the suite in this repository, 56 cells (14 datasets × 4 models), every
 round trip verified:
 
-| Winner | Cells |
-| --- | --- |
-| CSV + type sidecar | 28 |
-| Compact JSON (unchanged baseline) | 16 |
-| TRON | 12 |
-| TOON | 0 |
+| Winner                            | Cells |
+| --------------------------------- | ----- |
+| CSV + type sidecar                | 28    |
+| Compact JSON (unchanged baseline) | 16    |
+| TRON                              | 12    |
+| TOON                              | 0     |
 
 Two findings worth stating plainly:
 
@@ -66,16 +66,78 @@ if (result.bypassed) {
   // Nothing beat your original. `result.output` is your payload, unchanged.
   console.log(result.reason);
 } else {
-  console.log(result.selected.id);        // e.g. "csv-schema"
-  console.log(result.netTokensSaved);     // net of instruction overhead
-  console.log(result.instructionText);    // prepend this to your prompt
-  console.log(result.roundTrip?.verified) // true — decoded and compared
+  console.log(result.selected.id); // e.g. "csv-schema"
+  console.log(result.netTokensSaved); // net of instruction overhead
+  console.log(result.instructionText); // prepend this to your prompt
+  console.log(result.roundTrip?.verified); // true — decoded and compared
 }
 ```
 
 Token counts are exact for models whose vocabulary is published and bundled. For
 every other model the count is returned with `exact: false` and a note naming the
 substituted vocabulary. A character heuristic is never reported as a token count.
+
+## Prompt caching comes first
+
+On a repeated agent request, the tokens at the front of the prompt are usually
+already discounted by the provider's prompt cache. Rewriting them into a cheaper
+format changes those bytes, which invalidates the cache and can cost more than
+the reformatting saves.
+
+WCO therefore checks caching **before** it chooses a format, and will decline to
+transform:
+
+```ts
+import { optimize } from "@wco-ai/core";
+
+const result = await optimize(payload, {
+  model: "anthropic/claude-sonnet-4",
+  // Two or more recent requests from the same workload. Without them, prefix
+  // stability is unknown and WCO will not guess.
+  priorRequests: [previousBody, bodyBeforeThat],
+});
+
+result.cache?.verdict; // "cacheable" | "prefix-too-small" | "no-stable-prefix" | ...
+result.cache?.recommendation; // e.g. "preserve-prefix-and-optimize-suffix"
+```
+
+`cache` is populated only when `priorRequests` were supplied **and** a candidate
+beat the baseline — with nothing to apply there is no cache risk to report. When
+rewriting the prefix would cost more than the format saves, `preserveCache` is
+true, the payload is returned unchanged, and `explanation` gives the arithmetic.
+
+Note that a large cacheable prefix is not on its own a reason to refuse. A
+deterministic transform of a stable payload produces a stable output, which
+re-caches at its new smaller size; WCO checks for that case explicitly instead of
+assuming every transformed call pays a cache write forever.
+
+Cache read and write multipliers are per provider, dated, and cited in
+`packages/core/src/cache/provider-cache-rules.ts`. They are not averaged into a
+single global assumption, and a model with no rule on file returns
+`provider-unknown` rather than a guess.
+
+## Agent-context analyzers
+
+In an agent loop the payload is often not the expensive part. Tool definitions
+are resent every turn and tool results accumulate in the transcript, which grows
+the input quadratically. Two analyzers measure those separately:
+
+```ts
+import {
+  analyzeToolSchemas,
+  analyzeToolResult,
+  projectContextGrowth,
+} from "@wco-ai/core";
+```
+
+`analyzeToolSchemas` reports per-tool cost and detects schema fragments
+duplicated across tools, which can be hoisted into `$defs` losslessly.
+`analyzeToolResult` reports per-field cost and flags unpaginated reads.
+`projectContextGrowth` separates the cost of the resent prefix — which caching
+discounts — from transcript accumulation, which it does not.
+
+Every finding is labelled `lossy: true` or `lossy: false`. Nothing lossy is ever
+applied automatically; these functions return findings, not mutations.
 
 ## Reproduce the benchmarks
 
@@ -90,10 +152,10 @@ request and fails if the committed numbers cannot be reproduced.
 
 ## Packages
 
-| Package | Purpose |
-| --- | --- |
-| `@wco-ai/core` | The engine: router, adapters, tokenizer registry |
-| `@wco-ai/adapter-sdk` | Types, guards, profiler, and the conformance harness |
+| Package               | Purpose                                                         |
+| --------------------- | --------------------------------------------------------------- |
+| `@wco-ai/core`        | Router, adapters, tokenizer registry, cache and agent analyzers |
+| `@wco-ai/adapter-sdk` | Types, guards, profiler, and the conformance harness            |
 
 ## Contributing
 
@@ -108,4 +170,3 @@ Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 The name "WCO.ai" and the WCO logo are trademarks and are not licensed under
 Apache-2.0.
-

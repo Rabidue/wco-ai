@@ -5,8 +5,12 @@
  * prototype pollution when the result is later merged, nor from depth/size
  * amplification. Every WCO decompress path routes through here.
  */
-import { HOSTILE_KEYS, WCOLimitError, WCOParseError } from '@wco-ai/adapter-sdk';
-import type { ResourceLimits } from '@wco-ai/adapter-sdk';
+import {
+  HOSTILE_KEYS,
+  WCOLimitError,
+  WCOParseError,
+} from "@wco-ai/adapter-sdk";
+import type { ResourceLimits } from "@wco-ai/adapter-sdk";
 
 /**
  * Parse JSON and rebuild it with hostile keys stripped from the prototype chain.
@@ -18,18 +22,24 @@ import type { ResourceLimits } from '@wco-ai/adapter-sdk';
  */
 export function reviveJson(text: string, limits: ResourceLimits): unknown {
   if (text.length > limits.maxOutputCharacters) {
-    throw new WCOLimitError('input-too-large', 'Encoded input exceeded the configured size limit.');
+    throw new WCOLimitError(
+      "input-too-large",
+      "Encoded input exceeded the configured size limit.",
+    );
   }
 
   let parsed: unknown;
   try {
-    parsed = JSON.parse(text, function reviver(this: unknown, key, value: unknown) {
-      // Reject the dangerous key at parse time; it is re-attached safely below.
-      if (HOSTILE_KEYS.has(key)) return undefined;
-      return value;
-    }) as unknown;
+    parsed = JSON.parse(
+      text,
+      function reviver(this: unknown, key, value: unknown) {
+        // Reject the dangerous key at parse time; it is re-attached safely below.
+        if (HOSTILE_KEYS.has(key)) return undefined;
+        return value;
+      },
+    ) as unknown;
   } catch {
-    throw new WCOParseError('Input is not valid JSON.');
+    throw new WCOParseError("Input is not valid JSON.");
   }
 
   const rebuilt = rebuild(parsed, 0, { nodes: 0 }, limits);
@@ -48,10 +58,16 @@ function rebuild(
 ): unknown {
   counter.nodes += 1;
   if (counter.nodes > limits.maxNodes) {
-    throw new WCOLimitError('too-many-nodes', 'Decoded output exceeded the maximum node count.');
+    throw new WCOLimitError(
+      "too-many-nodes",
+      "Decoded output exceeded the maximum node count.",
+    );
   }
   if (depth > limits.maxDepth) {
-    throw new WCOLimitError('too-deep', 'Decoded output exceeded the maximum nesting depth.');
+    throw new WCOLimitError(
+      "too-deep",
+      "Decoded output exceeded the maximum nesting depth.",
+    );
   }
 
   if (Array.isArray(value)) {
@@ -62,7 +78,7 @@ function rebuild(
     return out;
   }
 
-  if (value !== null && typeof value === 'object') {
+  if (value !== null && typeof value === "object") {
     const source = value as Record<string, unknown>;
     const out: Record<string, unknown> = {};
     for (const key of Object.keys(source)) {
@@ -84,7 +100,11 @@ function rebuild(
  * own property. This keeps the lossless guarantee honest without ever writing
  * through to a prototype.
  */
-function reattachHostileKeys(text: string, rebuilt: unknown, limits: ResourceLimits): unknown {
+function reattachHostileKeys(
+  text: string,
+  rebuilt: unknown,
+  limits: ResourceLimits,
+): unknown {
   let needsWork = false;
   for (const key of HOSTILE_KEYS) {
     if (text.includes(`"${key}"`)) {
@@ -105,7 +125,12 @@ function reattachHostileKeys(text: string, rebuilt: unknown, limits: ResourceLim
   return mergeReserved(raw, rebuilt, 0, limits);
 }
 
-function mergeReserved(raw: unknown, clean: unknown, depth: number, limits: ResourceLimits): unknown {
+function mergeReserved(
+  raw: unknown,
+  clean: unknown,
+  depth: number,
+  limits: ResourceLimits,
+): unknown {
   if (depth > limits.maxDepth) return clean;
 
   if (Array.isArray(raw) && Array.isArray(clean)) {
@@ -115,7 +140,12 @@ function mergeReserved(raw: unknown, clean: unknown, depth: number, limits: Reso
     return clean;
   }
 
-  if (raw !== null && typeof raw === 'object' && clean !== null && typeof clean === 'object') {
+  if (
+    raw !== null &&
+    typeof raw === "object" &&
+    clean !== null &&
+    typeof clean === "object"
+  ) {
     const rawObj = raw as Record<string, unknown>;
     const cleanObj = clean as Record<string, unknown>;
     // `Object.keys` on a JSON.parse result does include "__proto__" only when the
@@ -134,7 +164,12 @@ function mergeReserved(raw: unknown, clean: unknown, depth: number, limits: Reso
         continue;
       }
       if (key in cleanObj) {
-        cleanObj[key] = mergeReserved(descriptor.value, cleanObj[key], depth + 1, limits);
+        cleanObj[key] = mergeReserved(
+          descriptor.value,
+          cleanObj[key],
+          depth + 1,
+          limits,
+        );
       }
     }
     return cleanObj;

@@ -8,35 +8,40 @@
  */
 
 /** Loss model of a transformation. */
-export type LossModel = 'lossless' | 'lossy';
+export type LossModel = "lossless" | "lossy";
 
 /** Broad payload family an adapter operates on. */
-export type AdapterCategory = 'structured' | 'text' | 'code' | 'rag' | 'agent-memory';
+export type AdapterCategory =
+  | "structured"
+  | "text"
+  | "code"
+  | "rag"
+  | "agent-memory";
 
 /**
  * Maturity label. Only `stable` and `beta` adapters may be chosen by Auto, and
  * `beta` only inside benchmark cells where evidence clears the gates.
  */
-export type MaturityStatus = 'stable' | 'beta' | 'experimental' | 'disabled';
+export type MaturityStatus = "stable" | "beta" | "experimental" | "disabled";
 
 /** Optimization objective used to rank eligible candidates. */
-export type Objective = 'tokens' | 'latency' | 'cost' | 'balanced';
+export type Objective = "tokens" | "latency" | "cost" | "balanced";
 
 /** Selection strategy. */
-export type Strategy = 'auto' | 'pinned' | 'baseline';
+export type Strategy = "auto" | "pinned" | "baseline";
 
 /** Shape classification produced by the profiler. */
 export type PayloadShape =
-  | 'uniform-object-array'
-  | 'mixed-object-array'
-  | 'primitive-array'
-  | 'nested-object'
-  | 'flat-object'
-  | 'scalar'
-  | 'empty'
-  | 'text'
-  | 'code'
-  | 'unknown';
+  | "uniform-object-array"
+  | "mixed-object-array"
+  | "primitive-array"
+  | "nested-object"
+  | "flat-object"
+  | "scalar"
+  | "empty"
+  | "text"
+  | "code"
+  | "unknown";
 
 /**
  * Structural description of the input, computed once and shared by every
@@ -134,17 +139,17 @@ export interface SupportResult {
 }
 
 export type SupportRejectionCode =
-  | 'wrong-category'
-  | 'shape-unsupported'
-  | 'non-json-values'
-  | 'loss-not-allowed'
-  | 'too-large'
-  | 'too-deep'
-  | 'too-many-nodes'
-  | 'runtime-unavailable'
-  | 'status-disabled'
-  | 'no-evidence'
-  | 'delimiter-risk';
+  | "wrong-category"
+  | "shape-unsupported"
+  | "non-json-values"
+  | "loss-not-allowed"
+  | "too-large"
+  | "too-deep"
+  | "too-many-nodes"
+  | "runtime-unavailable"
+  | "status-disabled"
+  | "no-evidence"
+  | "delimiter-risk";
 
 /** Options handed to an adapter for a single transformation. */
 export interface AdapterOptions {
@@ -226,16 +231,16 @@ export class WCOLimitError extends Error {
   readonly code: string;
   constructor(code: string, message: string) {
     super(message);
-    this.name = 'WCOLimitError';
+    this.name = "WCOLimitError";
     this.code = code;
   }
 }
 
 /** Error thrown when an adapter receives input it cannot parse. */
 export class WCOParseError extends Error {
-  readonly code = 'parse-error';
+  readonly code = "parse-error";
   constructor(message: string) {
     super(message);
-    this.name = 'WCOParseError';
+    this.name = "WCOParseError";
   }
 }

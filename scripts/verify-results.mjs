@@ -31,7 +31,10 @@ function check(condition, message) {
 
 /* ---------- provenance ---------- */
 
-check(typeof results.generatedAt === "string", "Missing generatedAt timestamp.");
+check(
+  typeof results.generatedAt === "string",
+  "Missing generatedAt timestamp.",
+);
 check(typeof results.reproduce === "string", "Missing reproduce command.");
 check(typeof results.environment === "object", "Missing environment record.");
 check(
@@ -51,8 +54,14 @@ for (const [index, cell] of (results.cells ?? []).entries()) {
   const where = `cell ${index} (${cell.dataset} × ${cell.model})`;
 
   check(typeof cell.datasetFamily === "string", `${where}: no dataset family.`);
-  check(typeof cell.baselineTokens === "number", `${where}: no baseline token count.`);
-  check(typeof cell.tokenizerExact === "boolean", `${where}: tokenizer exactness not declared.`);
+  check(
+    typeof cell.baselineTokens === "number",
+    `${where}: no baseline token count.`,
+  );
+  check(
+    typeof cell.tokenizerExact === "boolean",
+    `${where}: tokenizer exactness not declared.`,
+  );
 
   // The central guarantee: anything that was transformed must have been decoded
   // back and compared. A transformed cell without a verified round trip means
@@ -123,7 +132,8 @@ for (const [index, cell] of (results.cells ?? []).entries()) {
   for (const candidate of cell.candidates ?? []) {
     if (candidate.eligible === false) {
       check(
-        typeof candidate.rejectedReason === "string" && candidate.rejectedReason.length > 0,
+        typeof candidate.rejectedReason === "string" &&
+          candidate.rejectedReason.length > 0,
         `${where}: candidate ${candidate.id} was rejected with no reason given.`,
       );
     }
@@ -134,7 +144,9 @@ for (const [index, cell] of (results.cells ?? []).entries()) {
 
 const total = results.cells?.length ?? 0;
 const transformed = (results.cells ?? []).filter((c) => !c.bypassed).length;
-const verified = (results.cells ?? []).filter((c) => c.roundTripVerified === true).length;
+const verified = (results.cells ?? []).filter(
+  (c) => c.roundTripVerified === true,
+).length;
 
 console.log(`\nVerifying ${path}\n`);
 console.log(`  cells             ${total}`);

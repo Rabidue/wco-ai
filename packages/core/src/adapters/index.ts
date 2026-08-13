@@ -6,13 +6,13 @@
  * command, URL, or executable. Adding an adapter requires a code change,
  * a conformance run, and a release.
  */
-import type { MaturityStatus, WCOAdapter } from '@wco-ai/adapter-sdk';
-import { compactJsonAdapter } from './compact-json.js';
-import { csvSchemaAdapter } from './csv-schema.js';
-import { toonAdapter } from './toon.js';
-import { tronAdapter } from './tron.js';
-import { yamlAdapter } from './yaml.js';
-import { markdownTableAdapter } from './markdown-table.js';
+import type { MaturityStatus, WCOAdapter } from "@wco-ai/adapter-sdk";
+import { compactJsonAdapter } from "./compact-json.js";
+import { csvSchemaAdapter } from "./csv-schema.js";
+import { toonAdapter } from "./toon.js";
+import { tronAdapter } from "./tron.js";
+import { yamlAdapter } from "./yaml.js";
+import { markdownTableAdapter } from "./markdown-table.js";
 
 /** Registry entry with the governance metadata the brief requires. */
 export interface RegistryEntry {
@@ -42,50 +42,50 @@ export const REGISTRY: readonly RegistryEntry[] = Object.freeze([
   {
     adapter: compactJsonAdapter,
     enabled: true,
-    lastVerified: '2026-08-12',
-    evidence: ['all shapes: mandatory control'],
+    lastVerified: "2026-08-12",
+    evidence: ["all shapes: mandatory control"],
     maturityRationale:
-      'Stable. The mandatory baseline. Defined by RFC 8259 and implemented without third-party code.',
+      "Stable. The mandatory baseline. Defined by RFC 8259 and implemented without third-party code.",
   },
   {
     adapter: csvSchemaAdapter,
     enabled: true,
-    lastVerified: '2026-08-12',
-    evidence: ['flat uniform tables: WCO-reproduced'],
+    lastVerified: "2026-08-12",
+    evidence: ["flat uniform tables: WCO-reproduced"],
     maturityRationale:
-      'Stable for flat uniform tables only. The type sidecar is what makes the round trip lossless; plain CSV would not qualify.',
+      "Stable for flat uniform tables only. The type sidecar is what makes the round trip lossless; plain CSV would not qualify.",
   },
   {
     adapter: toonAdapter,
     enabled: true,
-    lastVerified: '2026-08-12',
-    evidence: ['uniform object arrays: WCO-reproduced token counts'],
+    lastVerified: "2026-08-12",
+    evidence: ["uniform object arrays: WCO-reproduced token counts"],
     maturityRationale:
-      'Beta. Uses the official pinned implementation and passes WCO round-trip and injection fixtures, but independent agentic benchmarking (arXiv:2605.29676v2) reports accuracy costs and multi-turn parsing cascades, so it is never a default.',
+      "Beta. Uses the official pinned implementation and passes WCO round-trip and injection fixtures, but independent agentic benchmarking (arXiv:2605.29676v2) reports accuracy costs and multi-turn parsing cascades, so it is never a default.",
   },
   {
     adapter: tronAdapter,
     enabled: true,
-    lastVerified: '2026-08-12',
-    evidence: ['repeated object shapes: WCO-reproduced token counts'],
+    lastVerified: "2026-08-12",
+    evidence: ["repeated object shapes: WCO-reproduced token counts"],
     maturityRationale:
-      'Beta. Implemented from the official specification using its provably-safe class-promotion rule. Independent benchmarking reports the strongest token reduction of the agentic notations tested, but also an accuracy cost, so it must earn each selection on measured results.',
+      "Beta. Implemented from the official specification using its provably-safe class-promotion rule. Independent benchmarking reports the strongest token reduction of the agentic notations tested, but also an accuracy cost, so it must earn each selection on measured results.",
   },
   {
     adapter: yamlAdapter,
     enabled: true,
-    lastVerified: '2026-08-12',
+    lastVerified: "2026-08-12",
     evidence: [],
     maturityRationale:
-      'Benchmark-only. Included so the Arena can compare a human-readable notation, but never eligible for Auto because YAML typing and parsing are ambiguous.',
+      "Benchmark-only. Included so the Arena can compare a human-readable notation, but never eligible for Auto because YAML typing and parsing are ambiguous.",
   },
   {
     adapter: markdownTableAdapter,
     enabled: true,
-    lastVerified: '2026-08-12',
+    lastVerified: "2026-08-12",
     evidence: [],
     maturityRationale:
-      'Benchmark-only. Markdown tables lose type information and cannot round-trip, so they are labeled lossy and excluded from Auto.',
+      "Benchmark-only. Markdown tables lose type information and cannot round-trip, so they are labeled lossy and excluded from Auto.",
   },
 ]);
 
@@ -103,9 +103,9 @@ export function findEntry(id: string): RegistryEntry | undefined {
 
 /** Adapters currently selectable, honoring the kill switch. */
 export function enabledAdapters(): readonly WCOAdapter[] {
-  return REGISTRY.filter((entry) => entry.enabled && entry.adapter.status !== 'disabled').map(
-    (entry) => entry.adapter,
-  );
+  return REGISTRY.filter(
+    (entry) => entry.enabled && entry.adapter.status !== "disabled",
+  ).map((entry) => entry.adapter);
 }
 
 /**
@@ -114,11 +114,15 @@ export function enabledAdapters(): readonly WCOAdapter[] {
  * Only `stable` and `beta` adapters qualify. Experimental adapters require an
  * explicit opt-in, and benchmark-only adapters are never eligible.
  */
-export function autoEligibleAdapters(options: { includeExperimental?: boolean } = {}): readonly WCOAdapter[] {
+export function autoEligibleAdapters(
+  options: { includeExperimental?: boolean } = {},
+): readonly WCOAdapter[] {
   const allowed: MaturityStatus[] = options.includeExperimental
-    ? ['stable', 'beta', 'experimental']
-    : ['stable', 'beta'];
-  return enabledAdapters().filter((adapter) => allowed.includes(adapter.status));
+    ? ["stable", "beta", "experimental"]
+    : ["stable", "beta"];
+  return enabledAdapters().filter((adapter) =>
+    allowed.includes(adapter.status),
+  );
 }
 
 /** The mandatory baseline, always present. */

@@ -6,9 +6,14 @@
  * adapter authors run the identical suite WCO runs, rather than substituting
  * their own project's tests.
  */
-import { DEFAULT_LIMITS, resolveLimits } from '../guards.js';
-import { profileInput } from '../profile.js';
-import type { AdapterOptions, ResourceLimits, TargetProfile, WCOAdapter } from '../types.js';
+import { DEFAULT_LIMITS, resolveLimits } from "../guards.js";
+import { profileInput } from "../profile.js";
+import type {
+  AdapterOptions,
+  ResourceLimits,
+  TargetProfile,
+  WCOAdapter,
+} from "../types.js";
 
 export interface HarnessCase {
   name: string;
@@ -22,7 +27,12 @@ export interface HarnessCase {
 
 export interface HarnessFailure {
   case: string;
-  kind: 'unsupported' | 'threw' | 'round-trip-mismatch' | 'nondeterministic' | 'expected-rejection';
+  kind:
+    | "unsupported"
+    | "threw"
+    | "round-trip-mismatch"
+    | "nondeterministic"
+    | "expected-rejection";
   detail: string;
 }
 
@@ -37,19 +47,27 @@ export interface HarnessReport {
 }
 
 /** Build a neutral target profile for harness runs. */
-export function harnessTarget(overrides: Partial<TargetProfile> = {}): TargetProfile {
+export function harnessTarget(
+  overrides: Partial<TargetProfile> = {},
+): TargetProfile {
   return {
-    tokenizer: { id: 'harness-estimate', exact: false },
-    allowedLoss: 'lossless',
-    objective: 'balanced',
+    tokenizer: { id: "harness-estimate", exact: false },
+    allowedLoss: "lossless",
+    objective: "balanced",
     ...overrides,
   };
 }
 
-function buildOptions(value: unknown, limits: ResourceLimits, target: TargetProfile): AdapterOptions {
+function buildOptions(
+  value: unknown,
+  limits: ResourceLimits,
+  target: TargetProfile,
+): AdapterOptions {
   const baseline = safeStringify(value);
   return {
-    profile: profileInput(value, limits, { baselineCharacters: baseline.length }),
+    profile: profileInput(value, limits, {
+      baselineCharacters: baseline.length,
+    }),
     target,
     limits,
   };
@@ -57,9 +75,9 @@ function buildOptions(value: unknown, limits: ResourceLimits, target: TargetProf
 
 function safeStringify(value: unknown): string {
   try {
-    return JSON.stringify(value) ?? 'null';
+    return JSON.stringify(value) ?? "null";
   } catch {
-    return '';
+    return "";
   }
 }
 
@@ -72,17 +90,18 @@ export function deepEqual(a: unknown, b: unknown): boolean {
   if (a === b) return true;
   if (typeof a !== typeof b) return false;
   if (a === null || b === null) return false;
-  if (typeof a === 'number' && typeof b === 'number') {
+  if (typeof a === "number" && typeof b === "number") {
     return Number.isNaN(a) && Number.isNaN(b) ? true : a === b;
   }
   if (Array.isArray(a) || Array.isArray(b)) {
-    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length)
+      return false;
     for (let i = 0; i < a.length; i += 1) {
       if (!deepEqual(a[i], b[i])) return false;
     }
     return true;
   }
-  if (typeof a === 'object' && typeof b === 'object') {
+  if (typeof a === "object" && typeof b === "object") {
     const ak = Object.keys(a as object).sort();
     const bk = Object.keys(b as object).sort();
     if (ak.length !== bk.length) return false;
@@ -90,7 +109,12 @@ export function deepEqual(a: unknown, b: unknown): boolean {
       if (ak[i] !== bk[i]) return false;
     }
     for (const key of ak) {
-      if (!deepEqual((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key])) {
+      if (
+        !deepEqual(
+          (a as Record<string, unknown>)[key],
+          (b as Record<string, unknown>)[key],
+        )
+      ) {
         return false;
       }
     }
@@ -109,7 +133,10 @@ export function deepEqual(a: unknown, b: unknown): boolean {
 export function runConformance(
   adapter: WCOAdapter,
   cases: readonly HarnessCase[],
-  options: { limits?: Partial<ResourceLimits>; target?: Partial<TargetProfile> } = {},
+  options: {
+    limits?: Partial<ResourceLimits>;
+    target?: Partial<TargetProfile>;
+  } = {},
 ): HarnessReport {
   const limits = resolveLimits(options.limits ?? DEFAULT_LIMITS);
   const target = harnessTarget(options.target);
@@ -149,8 +176,8 @@ export function runConformance(
       }
       failures.push({
         case: testCase.name,
-        kind: 'threw',
-        detail: error instanceof Error ? error.message : 'unknown error',
+        kind: "threw",
+        detail: error instanceof Error ? error.message : "unknown error",
       });
       continue;
     }
@@ -158,8 +185,8 @@ export function runConformance(
     if (testCase.expectRejection) {
       failures.push({
         case: testCase.name,
-        kind: 'expected-rejection',
-        detail: 'Adapter encoded a payload it should have rejected.',
+        kind: "expected-rejection",
+        detail: "Adapter encoded a payload it should have rejected.",
       });
       continue;
     }
@@ -171,19 +198,19 @@ export function runConformance(
       if (second !== first) {
         failures.push({
           case: testCase.name,
-          kind: 'nondeterministic',
-          detail: 'Two encodes of identical input produced different output.',
+          kind: "nondeterministic",
+          detail: "Two encodes of identical input produced different output.",
         });
         continue;
       }
     }
 
-    if (adapter.loss === 'lossless') {
-      if (typeof adapter.decompress !== 'function') {
+    if (adapter.loss === "lossless") {
+      if (typeof adapter.decompress !== "function") {
         failures.push({
           case: testCase.name,
-          kind: 'round-trip-mismatch',
-          detail: 'Adapter claims lossless but implements no decompress().',
+          kind: "round-trip-mismatch",
+          detail: "Adapter claims lossless but implements no decompress().",
         });
         continue;
       }
@@ -193,16 +220,17 @@ export function runConformance(
       } catch (error) {
         failures.push({
           case: testCase.name,
-          kind: 'threw',
-          detail: `decompress threw: ${error instanceof Error ? error.message : 'unknown'}`,
+          kind: "threw",
+          detail: `decompress threw: ${error instanceof Error ? error.message : "unknown"}`,
         });
         continue;
       }
       if (!deepEqual(decoded, testCase.value)) {
         failures.push({
           case: testCase.name,
-          kind: 'round-trip-mismatch',
-          detail: 'decompress(compress(value)) did not deep-equal the original value.',
+          kind: "round-trip-mismatch",
+          detail:
+            "decompress(compress(value)) did not deep-equal the original value.",
         });
       }
     }

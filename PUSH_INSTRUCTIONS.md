@@ -7,7 +7,7 @@ symptom is misleading.
 ## What happened
 
 The GitHub connector authenticates correctly as `Rabidue` and the GitHub API even
-*reports* full permissions on the repository:
+_reports_ full permissions on the repository:
 
 ```json
 { "admin": true, "maintain": true, "push": true, "triage": true, "pull": true }

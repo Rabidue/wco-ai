@@ -1,11 +1,11 @@
-import { WCOLimitError } from './types.js';
-import type { ResourceLimits } from './types.js';
+import { WCOLimitError } from "./types.js";
+import type { ResourceLimits } from "./types.js";
 
 /** Keys that must never be written onto a reconstructed object. */
 export const HOSTILE_KEYS: ReadonlySet<string> = new Set([
-  '__proto__',
-  'constructor',
-  'prototype',
+  "__proto__",
+  "constructor",
+  "prototype",
 ]);
 
 /** Conservative default ceilings. Callers may tighten but not silently widen. */
@@ -19,12 +19,14 @@ export const DEFAULT_LIMITS: ResourceLimits = Object.freeze({
 });
 
 /** Merge caller limits over the defaults, clamping to the defaults' ceilings. */
-export function resolveLimits(partial?: Partial<ResourceLimits>): ResourceLimits {
+export function resolveLimits(
+  partial?: Partial<ResourceLimits>,
+): ResourceLimits {
   if (!partial) return DEFAULT_LIMITS;
   const merged: ResourceLimits = { ...DEFAULT_LIMITS };
   for (const key of Object.keys(DEFAULT_LIMITS) as (keyof ResourceLimits)[]) {
     const value = partial[key];
-    if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
+    if (typeof value === "number" && Number.isFinite(value) && value > 0) {
       merged[key] = Math.min(value, DEFAULT_LIMITS[key]);
     }
   }
@@ -43,9 +45,16 @@ export function safeObject<T = unknown>(): Record<string, T> {
  * Assign a key onto a reconstructed object, rejecting prototype-pollution keys.
  * Used by every `decompress` implementation.
  */
-export function safeAssign(target: Record<string, unknown>, key: string, value: unknown): void {
+export function safeAssign(
+  target: Record<string, unknown>,
+  key: string,
+  value: unknown,
+): void {
   if (HOSTILE_KEYS.has(key)) {
-    throw new WCOLimitError('hostile-key', 'Rejected a reserved property name in decoded input.');
+    throw new WCOLimitError(
+      "hostile-key",
+      "Rejected a reserved property name in decoded input.",
+    );
   }
   Object.defineProperty(target, key, {
     value,
@@ -74,14 +83,20 @@ export class Deadline {
     this.checks += 1;
     if ((this.checks & 511) !== 0) return;
     if (nowMs() - this.start > this.budgetMs) {
-      throw new WCOLimitError('cpu-deadline', 'Optimization exceeded its time budget.');
+      throw new WCOLimitError(
+        "cpu-deadline",
+        "Optimization exceeded its time budget.",
+      );
     }
   }
 
   /** Force a clock sample regardless of the sampling interval. */
   checkNow(): void {
     if (nowMs() - this.start > this.budgetMs) {
-      throw new WCOLimitError('cpu-deadline', 'Optimization exceeded its time budget.');
+      throw new WCOLimitError(
+        "cpu-deadline",
+        "Optimization exceeded its time budget.",
+      );
     }
   }
 
@@ -92,7 +107,10 @@ export class Deadline {
 
 /** High-resolution clock available in both Node and browsers. */
 export function nowMs(): number {
-  if (typeof performance !== 'undefined' && typeof performance.now === 'function') {
+  if (
+    typeof performance !== "undefined" &&
+    typeof performance.now === "function"
+  ) {
     return performance.now();
   }
   return Date.now();
@@ -102,21 +120,27 @@ export function nowMs(): number {
 export function assertOutputSize(output: string, limits: ResourceLimits): void {
   if (output.length > limits.maxOutputCharacters) {
     throw new WCOLimitError(
-      'output-too-large',
-      'Decoded or encoded output exceeded the configured size limit.',
+      "output-too-large",
+      "Decoded or encoded output exceeded the configured size limit.",
     );
   }
 }
 
 /** Assert a declared array length is plausible before allocating for it. */
-export function assertDeclaredLength(declared: number, limits: ResourceLimits): void {
+export function assertDeclaredLength(
+  declared: number,
+  limits: ResourceLimits,
+): void {
   if (!Number.isInteger(declared) || declared < 0) {
-    throw new WCOLimitError('bad-declared-length', 'Declared record count is not a valid integer.');
+    throw new WCOLimitError(
+      "bad-declared-length",
+      "Declared record count is not a valid integer.",
+    );
   }
   if (declared > limits.maxDeclaredArrayLength) {
     throw new WCOLimitError(
-      'declared-length-too-large',
-      'Declared record count exceeded the configured limit.',
+      "declared-length-too-large",
+      "Declared record count exceeded the configured limit.",
     );
   }
 }
@@ -125,17 +149,22 @@ export function assertDeclaredLength(declared: number, limits: ResourceLimits): 
  * True when a value is a plain JSON object (not an array, null, class instance,
  * Map, Set, Date, or any exotic object).
  */
-export function isPlainObject(value: unknown): value is Record<string, unknown> {
-  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
+export function isPlainObject(
+  value: unknown,
+): value is Record<string, unknown> {
+  if (value === null || typeof value !== "object" || Array.isArray(value))
+    return false;
   const proto = Object.getPrototypeOf(value) as object | null;
   return proto === Object.prototype || proto === null;
 }
 
 /** True when a value can be represented in JSON without loss. */
-export function isJsonPrimitive(value: unknown): value is string | number | boolean | null {
+export function isJsonPrimitive(
+  value: unknown,
+): value is string | number | boolean | null {
   if (value === null) return true;
   const t = typeof value;
-  if (t === 'string' || t === 'boolean') return true;
-  if (t === 'number') return Number.isFinite(value as number);
+  if (t === "string" || t === "boolean") return true;
+  if (t === "number") return Number.isFinite(value as number);
   return false;
 }

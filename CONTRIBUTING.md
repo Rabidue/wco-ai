@@ -70,6 +70,6 @@ format is expected to lose on.
 
 ## Commit and review
 
-Keep commits focused. Explain *why* in the message, not *what* — the diff already
+Keep commits focused. Explain _why_ in the message, not _what_ — the diff already
 says what. Pull requests need a green CI run, which includes the conformance
 suite, typecheck, and a benchmark reproduction.

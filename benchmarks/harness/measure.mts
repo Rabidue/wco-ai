@@ -8,20 +8,20 @@
  * Run: node --experimental-strip-types benchmarks/harness/measure.mts
  * (requires `pnpm --filter @wco-ai/core build` first)
  */
-import { writeFileSync, mkdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { optimize, preloadEncodings } from '../../packages/core/dist/index.js';
-import { DATASETS } from '../datasets/index.mts';
+import { writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { optimize, preloadEncodings } from "../../packages/core/dist/index.js";
+import { DATASETS } from "../datasets/index.mts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 /** Models to run. Both exact and approximate tokenizers, labeled as such. */
 const MODELS = [
-  'openai/gpt-4o',
-  'openai/gpt-4.1',
-  'openai/gpt-3.5-turbo',
-  'anthropic/claude-sonnet-4',
+  "openai/gpt-4o",
+  "openai/gpt-4.1",
+  "openai/gpt-3.5-turbo",
+  "anthropic/claude-sonnet-4",
 ] as const;
 
 interface Cell {
@@ -51,7 +51,7 @@ interface Cell {
 }
 
 async function main(): Promise<void> {
-  await preloadEncodings(['o200k_base', 'cl100k_base']);
+  await preloadEncodings(["o200k_base", "cl100k_base"]);
 
   const cells: Cell[] = [];
 
@@ -59,8 +59,8 @@ async function main(): Promise<void> {
     for (const model of MODELS) {
       const result = await optimize(dataset.value, {
         model,
-        allowedLoss: 'lossless',
-        objective: 'balanced',
+        allowedLoss: "lossless",
+        objective: "balanced",
       });
 
       cells.push({
@@ -68,7 +68,7 @@ async function main(): Promise<void> {
         datasetFamily: dataset.family,
         recordCount: dataset.recordCount,
         model,
-        tokenizer: result.tokenizer?.id ?? 'unknown',
+        tokenizer: result.tokenizer?.id ?? "unknown",
         tokenizerExact: result.tokenizer?.exact ?? false,
         baselineTokens: result.baseline.tokens ?? 0,
         winner: result.selected.id,
@@ -84,7 +84,9 @@ async function main(): Promise<void> {
           eligible: a.eligible,
           netTokensSaved: a.netTokensSaved ?? null,
           netSavingsPercent: a.netSavingsPercent ?? null,
-          compressionMs: a.compressionMs ? Number(a.compressionMs.toFixed(3)) : null,
+          compressionMs: a.compressionMs
+            ? Number(a.compressionMs.toFixed(3))
+            : null,
           rejectedReason: a.rejectedReason ?? null,
         })),
       });
@@ -93,42 +95,44 @@ async function main(): Promise<void> {
 
   const date = new Date().toISOString().slice(0, 10);
   const output = {
-    schema: 'wco.benchmark.results/v1',
+    schema: "wco.benchmark.results/v1",
     generatedAt: new Date().toISOString(),
-    source: 'WCO reproduction',
-    note: 'Every number here was measured by this repository, not copied from a third-party claim. Third-party reported figures are stored separately in benchmarks/results/third-party-claims.json and must never be merged into this file.',
-    reproduce: 'node --experimental-strip-types benchmarks/harness/measure.mts',
+    source: "WCO reproduction",
+    note: "Every number here was measured by this repository, not copied from a third-party claim. Third-party reported figures are stored separately in benchmarks/results/third-party-claims.json and must never be merged into this file.",
+    reproduce: "node --experimental-strip-types benchmarks/harness/measure.mts",
     environment: {
       node: process.version,
       platform: process.platform,
       arch: process.arch,
     },
-    tokenizerImplementation: 'gpt-tokenizer@3.4.0',
+    tokenizerImplementation: "gpt-tokenizer@3.4.0",
     adapterVersions: [...new Set(cells.map((c) => c.winnerVersion))],
     cells,
     summary: summarize(cells),
   };
 
-  const dir = join(HERE, '..', 'results');
+  const dir = join(HERE, "..", "results");
   mkdirSync(dir, { recursive: true });
   const file = join(dir, `${date}-lossless-structured.json`);
   writeFileSync(file, `${JSON.stringify(output, null, 2)}\n`);
 
   // Human-readable console report.
   console.log(`\nWCO reproduction — ${date}\n`);
-  const header = ['dataset', 'model', 'baseline', 'winner', 'net', 'net%'].map((h) => h.padEnd(12));
-  console.log(header.join(''));
-  console.log('-'.repeat(72));
+  const header = ["dataset", "model", "baseline", "winner", "net", "net%"].map(
+    (h) => h.padEnd(12),
+  );
+  console.log(header.join(""));
+  console.log("-".repeat(72));
   for (const cell of cells) {
     console.log(
       [
         cell.dataset.slice(0, 11).padEnd(12),
-        cell.model.split('/')[1]?.slice(0, 11).padEnd(12) ?? '',
+        cell.model.split("/")[1]?.slice(0, 11).padEnd(12) ?? "",
         String(cell.baselineTokens).padEnd(12),
         cell.winner.slice(0, 11).padEnd(12),
         String(cell.netTokensSaved).padEnd(12),
         `${cell.netSavingsPercent}%`.padEnd(12),
-      ].join(''),
+      ].join(""),
     );
   }
   console.log(`\nWrote ${file}`);
@@ -141,7 +145,9 @@ function summarize(cells: readonly Cell[]) {
     byWinner.set(cell.winner, (byWinner.get(cell.winner) ?? 0) + 1);
   }
   const bypassed = cells.filter((c) => c.bypassed).length;
-  const savings = cells.filter((c) => !c.bypassed).map((c) => c.netSavingsPercent);
+  const savings = cells
+    .filter((c) => !c.bypassed)
+    .map((c) => c.netSavingsPercent);
 
   return {
     totalCells: cells.length,
@@ -151,7 +157,9 @@ function summarize(cells: readonly Cell[]) {
       savings.length === 0 ? 0 : median(savings),
     maxNetSavingsPercent: savings.length === 0 ? 0 : Math.max(...savings),
     minNetSavingsPercent: savings.length === 0 ? 0 : Math.min(...savings),
-    allRoundTripsVerified: cells.filter((c) => !c.bypassed).every((c) => c.roundTripVerified),
+    allRoundTripsVerified: cells
+      .filter((c) => !c.bypassed)
+      .every((c) => c.roundTripVerified),
   };
 }
 
@@ -159,7 +167,11 @@ function median(values: readonly number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);
   return sorted.length % 2 === 0
-    ? Number((((sorted[mid - 1] as number) + (sorted[mid] as number)) / 2).toFixed(2))
+    ? Number(
+        (((sorted[mid - 1] as number) + (sorted[mid] as number)) / 2).toFixed(
+          2,
+        ),
+      )
     : (sorted[mid] as number);
 }
 

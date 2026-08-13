@@ -30,8 +30,22 @@ function rng(seed: number): () => number {
 }
 
 const WORDS = [
-  'alpha', 'bravo', 'charlie', 'delta', 'echo', 'foxtrot', 'golf', 'hotel',
-  'india', 'juliet', 'kilo', 'lima', 'mike', 'november', 'oscar', 'papa',
+  "alpha",
+  "bravo",
+  "charlie",
+  "delta",
+  "echo",
+  "foxtrot",
+  "golf",
+  "hotel",
+  "india",
+  "juliet",
+  "kilo",
+  "lima",
+  "mike",
+  "november",
+  "oscar",
+  "papa",
 ];
 
 function words(random: () => number, count: number): string {
@@ -39,7 +53,7 @@ function words(random: () => number, count: number): string {
   for (let i = 0; i < count; i += 1) {
     out.push(WORDS[Math.floor(random() * WORDS.length)] as string);
   }
-  return out.join(' ');
+  return out.join(" ");
 }
 
 /** Family A: flat uniform tables. The shape tabular notations were built for. */
@@ -63,7 +77,7 @@ function timeSeries(rows: number, seed = 2): Record<string, unknown>[] {
     temperature: Number((18 + random() * 12).toFixed(2)),
     humidity: Number((30 + random() * 50).toFixed(1)),
     pressure: Number((980 + random() * 50).toFixed(1)),
-    status: random() > 0.95 ? 'degraded' : 'ok',
+    status: random() > 0.95 ? "degraded" : "ok",
   }));
 }
 
@@ -75,14 +89,14 @@ function toolDefinitions(count: number, seed = 3): Record<string, unknown>[] {
     description: words(random, 8),
     parameterCount: Math.floor(random() * 5) + 1,
     required: random() > 0.5,
-    returns: random() > 0.5 ? 'object' : 'string',
+    returns: random() > 0.5 ? "object" : "string",
   }));
 }
 
 /** Family D: log lines with mixed severity. Strings dominate. */
 function logRecords(rows: number, seed = 4): Record<string, unknown>[] {
   const random = rng(seed);
-  const levels = ['debug', 'info', 'warn', 'error'];
+  const levels = ["debug", "info", "warn", "error"];
   return Array.from({ length: rows }, (_, i) => ({
     seq: i,
     level: levels[Math.floor(random() * levels.length)] as string,
@@ -98,9 +112,12 @@ function nestedRecords(rows: number, seed = 5): Record<string, unknown>[] {
     id: i,
     customer: {
       name: words(random, 2),
-      country: ['US', 'DE', 'JP', 'BR'][Math.floor(random() * 4)] as string,
+      country: ["US", "DE", "JP", "BR"][Math.floor(random() * 4)] as string,
     },
-    tags: Array.from({ length: Math.floor(random() * 4) }, () => WORDS[Math.floor(random() * 16)] as string),
+    tags: Array.from(
+      { length: Math.floor(random() * 4) },
+      () => WORDS[Math.floor(random() * 16)] as string,
+    ),
   }));
 }
 
@@ -109,10 +126,10 @@ function irregularRecords(rows: number, seed = 6): Record<string, unknown>[] {
   const random = rng(seed);
   return Array.from({ length: rows }, (_, i) => {
     const record: Record<string, unknown> = { id: i };
-    if (random() > 0.3) record['name'] = words(random, 2);
-    if (random() > 0.5) record['score'] = Number((random() * 100).toFixed(1));
-    if (random() > 0.7) record['note'] = words(random, 6);
-    if (random() > 0.9) record['extra'] = { deep: true };
+    if (random() > 0.3) record["name"] = words(random, 2);
+    if (random() > 0.5) record["score"] = Number((random() * 100).toFixed(1));
+    if (random() > 0.7) record["note"] = words(random, 6);
+    if (random() > 0.9) record["extra"] = { deep: true };
     return record;
   });
 }
@@ -121,14 +138,14 @@ function irregularRecords(rows: number, seed = 6): Record<string, unknown>[] {
 function delimiterHeavy(rows: number, seed = 7): Record<string, unknown>[] {
   const random = rng(seed);
   const nasty = [
-    'has, a comma',
+    "has, a comma",
     'has "quotes"',
-    'has\nnewline',
-    'has\ttab',
-    'has|pipe',
-    'id,name,role',
-    '=cmd|calc',
-    'users[3]{id,name}:',
+    "has\nnewline",
+    "has\ttab",
+    "has|pipe",
+    "id,name,role",
+    "=cmd|calc",
+    "users[3]{id,name}:",
   ];
   return Array.from({ length: rows }, (_, i) => ({
     id: i,
@@ -139,7 +156,7 @@ function delimiterHeavy(rows: number, seed = 7): Record<string, unknown>[] {
 
 /** Family H: deeply nested single object. Nothing tabular applies. */
 function deepObject(depth: number): unknown {
-  let node: unknown = { leaf: 'bottom' };
+  let node: unknown = { leaf: "bottom" };
   for (let i = 0; i < depth; i += 1) {
     node = { level: i, label: WORDS[i % WORDS.length] as string, child: node };
   }
@@ -148,106 +165,119 @@ function deepObject(depth: number): unknown {
 
 /** Family I: high-cardinality keys. Every record has a unique key set. */
 function uniqueKeyRecords(rows: number): Record<string, unknown>[] {
-  return Array.from({ length: rows }, (_, i) => ({ [`field_${i}`]: i, [`label_${i}`]: `v${i}` }));
+  return Array.from({ length: rows }, (_, i) => ({
+    [`field_${i}`]: i,
+    [`label_${i}`]: `v${i}`,
+  }));
 }
 
 export const DATASETS: readonly Dataset[] = Object.freeze([
   {
-    name: 'table-10',
-    family: 'flat-uniform-table',
-    description: 'Ten flat uniform product rows. Small enough that headers may not amortize.',
+    name: "table-10",
+    family: "flat-uniform-table",
+    description:
+      "Ten flat uniform product rows. Small enough that headers may not amortize.",
     recordCount: 10,
     value: flatUniformTable(10),
   },
   {
-    name: 'table-100',
-    family: 'flat-uniform-table',
-    description: 'One hundred flat uniform product rows.',
+    name: "table-100",
+    family: "flat-uniform-table",
+    description: "One hundred flat uniform product rows.",
     recordCount: 100,
     value: flatUniformTable(100),
   },
   {
-    name: 'table-1000',
-    family: 'flat-uniform-table',
-    description: 'One thousand flat uniform product rows.',
+    name: "table-1000",
+    family: "flat-uniform-table",
+    description: "One thousand flat uniform product rows.",
     recordCount: 1000,
     value: flatUniformTable(1000),
   },
   {
-    name: 'timeseries-500',
-    family: 'time-series',
-    description: 'Five hundred numeric sensor readings, the shape columnar notations target.',
+    name: "timeseries-500",
+    family: "time-series",
+    description:
+      "Five hundred numeric sensor readings, the shape columnar notations target.",
     recordCount: 500,
     value: timeSeries(500),
   },
   {
-    name: 'tools-30',
-    family: 'tool-definitions',
-    description: 'Thirty tool definitions, representative of an agent system prompt.',
+    name: "tools-30",
+    family: "tool-definitions",
+    description:
+      "Thirty tool definitions, representative of an agent system prompt.",
     recordCount: 30,
     value: toolDefinitions(30),
   },
   {
-    name: 'logs-300',
-    family: 'log-records',
-    description: 'Three hundred log records where free-text messages dominate the payload.',
+    name: "logs-300",
+    family: "log-records",
+    description:
+      "Three hundred log records where free-text messages dominate the payload.",
     recordCount: 300,
     value: logRecords(300),
   },
   {
-    name: 'nested-100',
-    family: 'nested-records',
-    description: 'One hundred records containing a nested object and a variable-length array.',
+    name: "nested-100",
+    family: "nested-records",
+    description:
+      "One hundred records containing a nested object and a variable-length array.",
     recordCount: 100,
     value: nestedRecords(100),
   },
   {
-    name: 'irregular-100',
-    family: 'irregular-records',
-    description: 'One hundred records with differing key sets, where tabular headers cannot amortize.',
+    name: "irregular-100",
+    family: "irregular-records",
+    description:
+      "One hundred records with differing key sets, where tabular headers cannot amortize.",
     recordCount: 100,
     value: irregularRecords(100),
   },
   {
-    name: 'delimiter-heavy-100',
-    family: 'adversarial',
-    description: 'One hundred records whose values contain delimiters, quotes, and injection attempts.',
+    name: "delimiter-heavy-100",
+    family: "adversarial",
+    description:
+      "One hundred records whose values contain delimiters, quotes, and injection attempts.",
     recordCount: 100,
     value: delimiterHeavy(100),
   },
   {
-    name: 'deep-20',
-    family: 'deep-nesting',
-    description: 'A single object nested twenty levels deep. No tabular form applies.',
+    name: "deep-20",
+    family: "deep-nesting",
+    description:
+      "A single object nested twenty levels deep. No tabular form applies.",
     recordCount: 0,
     value: deepObject(20),
   },
   {
-    name: 'unique-keys-50',
-    family: 'high-cardinality',
-    description: 'Fifty records that share no keys at all, the worst case for schema hoisting.',
+    name: "unique-keys-50",
+    family: "high-cardinality",
+    description:
+      "Fifty records that share no keys at all, the worst case for schema hoisting.",
     recordCount: 50,
     value: uniqueKeyRecords(50),
   },
   {
-    name: 'tiny-object',
-    family: 'control',
-    description: 'A two-field object. The correct answer is to change nothing.',
+    name: "tiny-object",
+    family: "control",
+    description: "A two-field object. The correct answer is to change nothing.",
     recordCount: 0,
     value: { ok: true, count: 3 },
   },
   {
-    name: 'single-record',
-    family: 'control',
-    description: 'One record. The correct answer is to change nothing.',
+    name: "single-record",
+    family: "control",
+    description: "One record. The correct answer is to change nothing.",
     recordCount: 1,
-    value: [{ id: 1, name: 'Ada Lovelace', role: 'admin' }],
+    value: [{ id: 1, name: "Ada Lovelace", role: "admin" }],
   },
   {
-    name: 'one-long-string',
-    family: 'control',
-    description: 'A single long free-text field. No structural optimization is available.',
+    name: "one-long-string",
+    family: "control",
+    description:
+      "A single long free-text field. No structural optimization is available.",
     recordCount: 0,
-    value: { body: 'The quick brown fox jumps over the lazy dog. '.repeat(80) },
+    value: { body: "The quick brown fox jumps over the lazy dog. ".repeat(80) },
   },
 ]);

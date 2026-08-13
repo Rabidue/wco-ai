@@ -24,7 +24,10 @@ export const myAdapter: Adapter = {
    */
   supports(profile) {
     if (!profile.isArrayOfObjects) {
-      return { ok: false, reason: "Only an array of objects can be tabulated." };
+      return {
+        ok: false,
+        reason: "Only an array of objects can be tabulated.",
+      };
     }
     if (profile.hasNegativeZero) {
       return { ok: false, reason: "This format cannot preserve -0." };
@@ -87,15 +90,15 @@ runConformance(myAdapter);
 
 This runs your adapter against the shared hostile-input corpus and asserts:
 
-| Property | What is checked |
-| --- | --- |
-| Round trip | `decompress(compress(x))` deeply equals `x` for every accepted input |
-| Type fidelity | `1` vs `"1"`, `true` vs `"true"`, `null` vs `""`, `"0001"` vs `1` |
-| Determinism | Repeated `compress` calls produce byte-identical output |
-| Totality | `supports` never throws, on any input including cyclic and huge |
-| Refusal honesty | Anything `supports` accepts must actually round-trip |
-| Resource limits | Ceilings on nodes, depth, and output size are respected |
-| Injection safety | A literal `__proto__` key never pollutes a prototype |
+| Property         | What is checked                                                      |
+| ---------------- | -------------------------------------------------------------------- |
+| Round trip       | `decompress(compress(x))` deeply equals `x` for every accepted input |
+| Type fidelity    | `1` vs `"1"`, `true` vs `"true"`, `null` vs `""`, `"0001"` vs `1`    |
+| Determinism      | Repeated `compress` calls produce byte-identical output              |
+| Totality         | `supports` never throws, on any input including cyclic and huge      |
+| Refusal honesty  | Anything `supports` accepts must actually round-trip                 |
+| Resource limits  | Ceilings on nodes, depth, and output size are respected              |
+| Injection safety | A literal `__proto__` key never pollutes a prototype                 |
 
 Expect to fail on the first run. The corpus contains the values that break real
 implementations, which is the entire reason it exists.

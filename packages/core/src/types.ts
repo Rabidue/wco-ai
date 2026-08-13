@@ -12,12 +12,18 @@ import type {
   Objective,
   ResourceLimits,
   TokenizerDescriptor,
-} from '@wco-ai/adapter-sdk';
+} from "@wco-ai/adapter-sdk";
 
-export type { AdapterCategory, LossModel, MaturityStatus, Objective, TokenizerDescriptor };
+export type {
+  AdapterCategory,
+  LossModel,
+  MaturityStatus,
+  Objective,
+  TokenizerDescriptor,
+};
 
 /** How Auto ranks and whether it may transform at all. */
-export type Strategy = 'auto' | 'pinned' | 'baseline';
+export type Strategy = "auto" | "pinned" | "baseline";
 
 /** Options accepted by every entry point. */
 export interface OptimizeOptions {
@@ -54,6 +60,38 @@ export interface OptimizeOptions {
    * true. Turning it off is not recommended and is reported in warnings.
    */
   verifyRoundTrip?: boolean;
+  /**
+   * Prior requests from the same workload, most recent last.
+   *
+   * When supplied, the router works out which part of the request never changes
+   * and treats an eligible provider cache prefix as a competing optimization.
+   * Without these, WCO cannot know what is stable and says so rather than
+   * guessing.
+   */
+  priorRequests?: readonly string[];
+  /**
+   * Share of calls expected to hit a warm cache, 0..1. Used only by the
+   * cache-aware arithmetic; defaults to a conservative 0.5.
+   */
+  cacheHitRate?: number;
+}
+
+/**
+ * The cache verdict attached to a decision.
+ *
+ * Present only when `priorRequests` were supplied, because stability cannot be
+ * inferred from a single request. `preserveCache` is the important field: when
+ * true, the honest recommendation is to change nothing.
+ */
+export interface CacheDecision {
+  verdict: string;
+  recommendation: string;
+  stablePrefixTokens: number;
+  rulesVersion: string;
+  preserveCache: boolean;
+  explanation: string;
+  netEffectiveTokensSaved?: number;
+  cacheWouldBeDestroyed?: boolean;
 }
 
 /** One candidate's measured outcome, win or lose. */
@@ -100,6 +138,8 @@ export interface CompressionResult {
   alternatives: CandidateResult[];
   /** Instruction text the model needs, returned separately so it is never silently prepended. */
   instructionText?: string;
+  /** Cache verdict, present only when prior requests were supplied. */
+  cache?: CacheDecision;
 }
 
 /** The result of `analyze`. */
@@ -109,7 +149,12 @@ export interface AnalysisResult {
   baselineCharacters: number;
   baselineTokens?: number;
   /** Adapters likely to be worth measuring, most promising first. */
-  likelyStrategies: Array<{ id: string; title: string; confidence: number; rationale: string }>;
+  likelyStrategies: Array<{
+    id: string;
+    title: string;
+    confidence: number;
+    rationale: string;
+  }>;
   /** Adapters that cannot handle this payload, with reasons. */
   ineligible: Array<{ id: string; title: string; reason: string }>;
   notes: string[];

@@ -28,7 +28,7 @@ import {
   safeAssign,
   safeObject,
   WCOParseError,
-} from '@wco-ai/adapter-sdk';
+} from "@wco-ai/adapter-sdk";
 import type {
   AdapterOptions,
   AdapterResult,
@@ -36,10 +36,10 @@ import type {
   SupportResult,
   TargetProfile,
   WCOAdapter,
-} from '@wco-ai/adapter-sdk';
+} from "@wco-ai/adapter-sdk";
 
 /** Class names are drawn from single-character identifiers first, per the spec's advice. */
-const CLASS_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const CLASS_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 interface ShapeInfo {
   /** Ordered property list that defines the shape. */
@@ -53,17 +53,23 @@ interface ShapeInfo {
 }
 
 export const tronAdapter: WCOAdapter = {
-  id: 'tron',
-  version: '1.0.0+spec.2025-11-22',
-  category: 'structured',
-  loss: 'lossless',
-  status: 'beta',
-  title: 'TRON',
+  id: "tron",
+  version: "1.0.0+spec.2025-11-22",
+  category: "structured",
+  loss: "lossless",
+  status: "beta",
+  title: "TRON",
   description:
-    'Token Reduced Object Notation. Hoists repeated object shapes into class declarations so property names appear once. Strongest on repeated schemas, tool definitions, and similarly shaped records.',
+    "Token Reduced Object Notation. Hoists repeated object shapes into class declarations so property names appear once. Strongest on repeated schemas, tool definitions, and similarly shaped records.",
   capabilities: {
-    categories: ['structured'],
-    shapes: ['uniform-object-array', 'mixed-object-array', 'nested-object', 'flat-object', 'primitive-array'],
+    categories: ["structured"],
+    shapes: [
+      "uniform-object-array",
+      "mixed-object-array",
+      "nested-object",
+      "flat-object",
+      "primitive-array",
+    ],
     deterministic: true,
     reversible: true,
     browserSafe: true,
@@ -71,34 +77,36 @@ export const tronAdapter: WCOAdapter = {
     maxSafeInputCharacters: 2_000_000,
   },
   provenance: {
-    license: 'MIT',
-    source: 'https://github.com/tron-format/tron-format.github.io',
-    upstreamVersion: 'TRON SPEC (repository main, 2025-11-22 initial publication)',
-    owner: 'wco-ai/core',
+    license: "MIT",
+    source: "https://github.com/tron-format/tron-format.github.io",
+    upstreamVersion:
+      "TRON SPEC (repository main, 2025-11-22 initial publication)",
+    owner: "wco-ai/core",
     vendored: true,
   },
 
   supports(profile: InputProfile, target: TargetProfile): SupportResult {
-    if (profile.category !== 'structured') {
-      return { supported: false, code: 'wrong-category' };
+    if (profile.category !== "structured") {
+      return { supported: false, code: "wrong-category" };
     }
     if (profile.hasNonJsonValues) {
-      return { supported: false, code: 'non-json-values' };
+      return { supported: false, code: "non-json-values" };
     }
     if (profile.hasHostileKeys) {
       return {
         supported: false,
-        code: 'shape-unsupported',
-        reason: 'A reserved property name cannot be safely reconstructed.',
+        code: "shape-unsupported",
+        reason: "A reserved property name cannot be safely reconstructed.",
       };
     }
     if (profile.baselineCharacters > this.capabilities.maxSafeInputCharacters) {
-      return { supported: false, code: 'too-large' };
+      return { supported: false, code: "too-large" };
     }
     void target;
 
     // TRON needs a repeated shape to amortize a class declaration.
-    const confidence = profile.recordCount >= 4 ? 0.8 : profile.recordCount >= 2 ? 0.45 : 0.15;
+    const confidence =
+      profile.recordCount >= 4 ? 0.8 : profile.recordCount >= 2 ? 0.45 : 0.15;
     return { supported: true, confidence };
   },
 
@@ -110,7 +118,9 @@ export const tronAdapter: WCOAdapter = {
     // Apply the specification's provably-safe promotion rule.
     let classIndex = 0;
     const promoted: ShapeInfo[] = [];
-    for (const shape of [...shapes.values()].sort((a, b) => b.count - a.count || a.signature.localeCompare(b.signature))) {
+    for (const shape of [...shapes.values()].sort(
+      (a, b) => b.count - a.count || a.signature.localeCompare(b.signature),
+    )) {
       const x = shape.keys.length;
       const n = shape.count;
       if (x > 1 && n > (2 * x + 3) / (2 * x - 2)) {
@@ -121,11 +131,20 @@ export const tronAdapter: WCOAdapter = {
     }
 
     const header = promoted
-      .map((shape) => `class ${shape.className as string}: ${shape.keys.map(encodeIdentifier).join(',')}`)
-      .join('\n');
+      .map(
+        (shape) =>
+          `class ${shape.className as string}: ${shape.keys.map(encodeIdentifier).join(",")}`,
+      )
+      .join("\n");
 
-    const body = writeValue(input, shapes, 0, options.limits.maxDepth, deadline);
-    const output = header === '' ? body : `${header}\n${body}`;
+    const body = writeValue(
+      input,
+      shapes,
+      0,
+      options.limits.maxDepth,
+      deadline,
+    );
+    const output = header === "" ? body : `${header}\n${body}`;
     assertOutputSize(output, options.limits);
 
     return {
@@ -137,7 +156,11 @@ export const tronAdapter: WCOAdapter = {
   },
 
   decompress(output: string, options: AdapterOptions): unknown {
-    const parser = new TronParser(output, options.limits.maxDepth, options.limits.cpuDeadlineMs);
+    const parser = new TronParser(
+      output,
+      options.limits.maxDepth,
+      options.limits.cpuDeadlineMs,
+    );
     const value = parser.parseDocument();
     assertOutputSize(output, options.limits);
     return value;
@@ -159,10 +182,14 @@ function collectShapes(
   deadline: Deadline,
 ): void {
   deadline.check();
-  if (depth > maxDepth) throw new WCOParseError('Input nesting exceeds the configured depth limit.');
+  if (depth > maxDepth)
+    throw new WCOParseError(
+      "Input nesting exceeds the configured depth limit.",
+    );
 
   if (Array.isArray(value)) {
-    for (const item of value) collectShapes(item, shapes, depth + 1, maxDepth, deadline);
+    for (const item of value)
+      collectShapes(item, shapes, depth + 1, maxDepth, deadline);
     return;
   }
   if (!isPlainObject(value)) return;
@@ -188,34 +215,46 @@ function writeValue(
   deadline: Deadline,
 ): string {
   deadline.check();
-  if (depth > maxDepth) throw new WCOParseError('Input nesting exceeds the configured depth limit.');
+  if (depth > maxDepth)
+    throw new WCOParseError(
+      "Input nesting exceeds the configured depth limit.",
+    );
 
-  if (value === null) return 'null';
-  if (typeof value === 'boolean') return value ? 'true' : 'false';
-  if (typeof value === 'number') {
-    if (!Number.isFinite(value)) throw new WCOParseError('Non-finite numbers cannot be represented.');
+  if (value === null) return "null";
+  if (typeof value === "boolean") return value ? "true" : "false";
+  if (typeof value === "number") {
+    if (!Number.isFinite(value))
+      throw new WCOParseError("Non-finite numbers cannot be represented.");
     return String(value);
   }
-  if (typeof value === 'string') return JSON.stringify(value);
+  if (typeof value === "string") return JSON.stringify(value);
 
   if (Array.isArray(value)) {
-    const items = value.map((item) => writeValue(item, shapes, depth + 1, maxDepth, deadline));
-    return `[${items.join(',')}]`;
+    const items = value.map((item) =>
+      writeValue(item, shapes, depth + 1, maxDepth, deadline),
+    );
+    return `[${items.join(",")}]`;
   }
 
   if (isPlainObject(value)) {
     const keys = Object.keys(value);
-    if (keys.length === 0) return '{}';
+    if (keys.length === 0) return "{}";
     const shape = shapes.get(JSON.stringify(keys));
-    const values = keys.map((key) => writeValue(value[key], shapes, depth + 1, maxDepth, deadline));
+    const values = keys.map((key) =>
+      writeValue(value[key], shapes, depth + 1, maxDepth, deadline),
+    );
     if (shape?.className) {
-      return `${shape.className}(${values.join(',')})`;
+      return `${shape.className}(${values.join(",")})`;
     }
-    const pairs = keys.map((key, i) => `${JSON.stringify(key)}:${values[i] as string}`);
-    return `{${pairs.join(',')}}`;
+    const pairs = keys.map(
+      (key, i) => `${JSON.stringify(key)}:${values[i] as string}`,
+    );
+    return `{${pairs.join(",")}}`;
   }
 
-  throw new WCOParseError('Value type cannot be represented in TRON without loss.');
+  throw new WCOParseError(
+    "Value type cannot be represented in TRON without loss.",
+  );
 }
 
 /**
@@ -248,24 +287,26 @@ class TronParser {
 
   parseDocument(): unknown {
     this.skipTrivia();
-    while (this.peekKeyword('class')) {
+    while (this.peekKeyword("class")) {
       this.parseClassDeclaration();
       this.skipTrivia();
     }
     const value = this.parseValue(0);
     this.skipTrivia();
     if (this.pos < this.text.length) {
-      throw new WCOParseError('Unexpected trailing content after the TRON document.');
+      throw new WCOParseError(
+        "Unexpected trailing content after the TRON document.",
+      );
     }
     return value;
   }
 
   private parseClassDeclaration(): void {
-    this.expectWord('class');
+    this.expectWord("class");
     this.skipInlineSpace();
     const name = this.readClassName();
     this.skipInlineSpace();
-    this.expectChar(':');
+    this.expectChar(":");
     const keys: string[] = [];
     for (;;) {
       this.deadline.check();
@@ -273,21 +314,25 @@ class TronParser {
       if (this.atClassBoundary()) break;
       keys.push(this.readIdentifier());
       this.skipInlineSpace();
-      if (this.text[this.pos] === ',') {
+      if (this.text[this.pos] === ",") {
         this.pos += 1;
         continue;
       }
       // A newline also separates properties; the boundary check ends the list.
-      if (this.text[this.pos] === '\n' || this.text[this.pos] === ';') {
+      if (this.text[this.pos] === "\n" || this.text[this.pos] === ";") {
         continue;
       }
       break;
     }
-    if (keys.length === 0) throw new WCOParseError('A TRON class must declare at least one property.');
-    if (this.classes.has(name)) throw new WCOParseError('Duplicate TRON class declaration.');
+    if (keys.length === 0)
+      throw new WCOParseError(
+        "A TRON class must declare at least one property.",
+      );
+    if (this.classes.has(name))
+      throw new WCOParseError("Duplicate TRON class declaration.");
     this.classes.set(name, keys);
     this.skipInlineSpace();
-    if (this.text[this.pos] === ';') this.pos += 1;
+    if (this.text[this.pos] === ";") this.pos += 1;
   }
 
   /** True when the next token starts a new class or the data section. */
@@ -295,7 +340,7 @@ class TronParser {
     const save = this.pos;
     this.skipTrivia();
     if (this.pos >= this.text.length) return true;
-    if (this.peekKeyword('class')) {
+    if (this.peekKeyword("class")) {
       this.pos = save;
       return true;
     }
@@ -305,7 +350,7 @@ class TronParser {
       try {
         this.readIdentifier();
         this.skipInlineSpace();
-        const isCall = this.text[this.pos] === '(';
+        const isCall = this.text[this.pos] === "(";
         this.pos = save;
         void idStart;
         return isCall;
@@ -321,27 +366,29 @@ class TronParser {
 
   private parseValue(depth: number): unknown {
     this.deadline.check();
-    if (depth > this.maxDepth) throw new WCOParseError('TRON document exceeds the depth limit.');
+    if (depth > this.maxDepth)
+      throw new WCOParseError("TRON document exceeds the depth limit.");
     this.skipTrivia();
     const char = this.text[this.pos];
-    if (char === undefined) throw new WCOParseError('Unexpected end of TRON document.');
+    if (char === undefined)
+      throw new WCOParseError("Unexpected end of TRON document.");
 
-    if (char === '[') return this.parseArray(depth);
-    if (char === '{') return this.parseObject(depth);
+    if (char === "[") return this.parseArray(depth);
+    if (char === "{") return this.parseObject(depth);
     if (char === '"') return this.readString();
-    if (char === 't' || char === 'f' || char === 'n') {
+    if (char === "t" || char === "f" || char === "n") {
       const literal = this.tryReadLiteral();
       if (literal !== undefined) return literal.value;
     }
-    if (char === '-' || (char >= '0' && char <= '9')) return this.readNumber();
+    if (char === "-" || (char >= "0" && char <= "9")) return this.readNumber();
     return this.parseClassInstantiation(depth);
   }
 
   private parseArray(depth: number): unknown[] {
-    this.expectChar('[');
+    this.expectChar("[");
     const out: unknown[] = [];
     this.skipTrivia();
-    if (this.text[this.pos] === ']') {
+    if (this.text[this.pos] === "]") {
       this.pos += 1;
       return out;
     }
@@ -350,28 +397,28 @@ class TronParser {
       out.push(this.parseValue(depth + 1));
       this.skipTrivia();
       const char = this.text[this.pos];
-      if (char === ',') {
+      if (char === ",") {
         this.pos += 1;
         this.skipTrivia();
-        if (this.text[this.pos] === ']') {
+        if (this.text[this.pos] === "]") {
           this.pos += 1;
           return out;
         }
         continue;
       }
-      if (char === ']') {
+      if (char === "]") {
         this.pos += 1;
         return out;
       }
-      throw new WCOParseError('Malformed TRON array.');
+      throw new WCOParseError("Malformed TRON array.");
     }
   }
 
   private parseObject(depth: number): Record<string, unknown> {
-    this.expectChar('{');
+    this.expectChar("{");
     const out = safeObject();
     this.skipTrivia();
-    if (this.text[this.pos] === '}') {
+    if (this.text[this.pos] === "}") {
       this.pos += 1;
       return out;
     }
@@ -380,54 +427,57 @@ class TronParser {
       this.skipTrivia();
       const key = this.readString();
       this.skipTrivia();
-      this.expectChar(':');
+      this.expectChar(":");
       safeAssign(out, key, this.parseValue(depth + 1));
       this.skipTrivia();
       const char = this.text[this.pos];
-      if (char === ',') {
+      if (char === ",") {
         this.pos += 1;
         this.skipTrivia();
-        if (this.text[this.pos] === '}') {
+        if (this.text[this.pos] === "}") {
           this.pos += 1;
           return out;
         }
         continue;
       }
-      if (char === '}') {
+      if (char === "}") {
         this.pos += 1;
         return out;
       }
-      throw new WCOParseError('Malformed TRON object.');
+      throw new WCOParseError("Malformed TRON object.");
     }
   }
 
   private parseClassInstantiation(depth: number): Record<string, unknown> {
     const name = this.readClassName();
     const keys = this.classes.get(name);
-    if (!keys) throw new WCOParseError('Reference to an undeclared TRON class.');
+    if (!keys)
+      throw new WCOParseError("Reference to an undeclared TRON class.");
     this.skipInlineSpace();
-    this.expectChar('(');
+    this.expectChar("(");
     const values: unknown[] = [];
     this.skipTrivia();
-    if (this.text[this.pos] !== ')') {
+    if (this.text[this.pos] !== ")") {
       for (;;) {
         this.deadline.check();
         values.push(this.parseValue(depth + 1));
         this.skipTrivia();
         const char = this.text[this.pos];
-        if (char === ',') {
+        if (char === ",") {
           this.pos += 1;
           this.skipTrivia();
-          if (this.text[this.pos] === ')') break;
+          if (this.text[this.pos] === ")") break;
           continue;
         }
-        if (char === ')') break;
-        throw new WCOParseError('Malformed TRON class instantiation.');
+        if (char === ")") break;
+        throw new WCOParseError("Malformed TRON class instantiation.");
       }
     }
-    this.expectChar(')');
+    this.expectChar(")");
     if (values.length !== keys.length) {
-      throw new WCOParseError('TRON class instantiation argument count does not match its declaration.');
+      throw new WCOParseError(
+        "TRON class instantiation argument count does not match its declaration.",
+      );
     }
     const out = safeObject();
     for (let i = 0; i < keys.length; i += 1) {
@@ -437,15 +487,24 @@ class TronParser {
   }
 
   private tryReadLiteral(): { value: boolean | null } | undefined {
-    if (this.text.startsWith('true', this.pos) && !this.isIdentifierChar(this.text[this.pos + 4])) {
+    if (
+      this.text.startsWith("true", this.pos) &&
+      !this.isIdentifierChar(this.text[this.pos + 4])
+    ) {
       this.pos += 4;
       return { value: true };
     }
-    if (this.text.startsWith('false', this.pos) && !this.isIdentifierChar(this.text[this.pos + 5])) {
+    if (
+      this.text.startsWith("false", this.pos) &&
+      !this.isIdentifierChar(this.text[this.pos + 5])
+    ) {
       this.pos += 5;
       return { value: false };
     }
-    if (this.text.startsWith('null', this.pos) && !this.isIdentifierChar(this.text[this.pos + 4])) {
+    if (
+      this.text.startsWith("null", this.pos) &&
+      !this.isIdentifierChar(this.text[this.pos + 4])
+    ) {
       this.pos += 4;
       return { value: null };
     }
@@ -458,30 +517,45 @@ class TronParser {
 
   private readNumber(): number {
     const start = this.pos;
-    if (this.text[this.pos] === '-') this.pos += 1;
-    while (this.pos < this.text.length && /[0-9]/.test(this.text[this.pos] as string)) this.pos += 1;
-    if (this.text[this.pos] === '.') {
+    if (this.text[this.pos] === "-") this.pos += 1;
+    while (
+      this.pos < this.text.length &&
+      /[0-9]/.test(this.text[this.pos] as string)
+    )
       this.pos += 1;
-      while (this.pos < this.text.length && /[0-9]/.test(this.text[this.pos] as string)) this.pos += 1;
+    if (this.text[this.pos] === ".") {
+      this.pos += 1;
+      while (
+        this.pos < this.text.length &&
+        /[0-9]/.test(this.text[this.pos] as string)
+      )
+        this.pos += 1;
     }
-    if (this.text[this.pos] === 'e' || this.text[this.pos] === 'E') {
+    if (this.text[this.pos] === "e" || this.text[this.pos] === "E") {
       this.pos += 1;
-      if (this.text[this.pos] === '+' || this.text[this.pos] === '-') this.pos += 1;
-      while (this.pos < this.text.length && /[0-9]/.test(this.text[this.pos] as string)) this.pos += 1;
+      if (this.text[this.pos] === "+" || this.text[this.pos] === "-")
+        this.pos += 1;
+      while (
+        this.pos < this.text.length &&
+        /[0-9]/.test(this.text[this.pos] as string)
+      )
+        this.pos += 1;
     }
     const raw = this.text.slice(start, this.pos);
     const parsed = Number(raw);
-    if (raw === '' || !Number.isFinite(parsed)) throw new WCOParseError('Malformed TRON number.');
+    if (raw === "" || !Number.isFinite(parsed))
+      throw new WCOParseError("Malformed TRON number.");
     return parsed;
   }
 
   private readString(): string {
-    if (this.text[this.pos] !== '"') throw new WCOParseError('Expected a quoted TRON string.');
+    if (this.text[this.pos] !== '"')
+      throw new WCOParseError("Expected a quoted TRON string.");
     const start = this.pos;
     this.pos += 1;
     while (this.pos < this.text.length) {
       const char = this.text[this.pos];
-      if (char === '\\') {
+      if (char === "\\") {
         this.pos += 2;
         continue;
       }
@@ -491,65 +565,80 @@ class TronParser {
         try {
           return JSON.parse(raw) as string;
         } catch {
-          throw new WCOParseError('Malformed escape sequence in a TRON string.');
+          throw new WCOParseError(
+            "Malformed escape sequence in a TRON string.",
+          );
         }
       }
       this.pos += 1;
     }
-    throw new WCOParseError('Unterminated TRON string.');
+    throw new WCOParseError("Unterminated TRON string.");
   }
 
   private readIdentifier(): string {
     if (this.text[this.pos] === '"') return this.readString();
     const start = this.pos;
-    while (this.pos < this.text.length && /[A-Za-z0-9_]/.test(this.text[this.pos] as string)) {
+    while (
+      this.pos < this.text.length &&
+      /[A-Za-z0-9_]/.test(this.text[this.pos] as string)
+    ) {
       this.pos += 1;
     }
-    if (this.pos === start) throw new WCOParseError('Expected a TRON identifier.');
+    if (this.pos === start)
+      throw new WCOParseError("Expected a TRON identifier.");
     return this.text.slice(start, this.pos);
   }
 
   private readClassName(): string {
     const start = this.pos;
-    while (this.pos < this.text.length && /[A-Za-z0-9_]/.test(this.text[this.pos] as string)) {
+    while (
+      this.pos < this.text.length &&
+      /[A-Za-z0-9_]/.test(this.text[this.pos] as string)
+    ) {
       this.pos += 1;
     }
-    if (this.pos === start) throw new WCOParseError('Expected a TRON class name.');
+    if (this.pos === start)
+      throw new WCOParseError("Expected a TRON class name.");
     const name = this.text.slice(start, this.pos);
-    if (/^[0-9]/.test(name)) throw new WCOParseError('A TRON class name cannot start with a digit.');
+    if (/^[0-9]/.test(name))
+      throw new WCOParseError("A TRON class name cannot start with a digit.");
     return name;
   }
 
   private peekKeyword(word: string): boolean {
     if (!this.text.startsWith(word, this.pos)) return false;
     const next = this.text[this.pos + word.length];
-    return next === ' ' || next === '\t';
+    return next === " " || next === "\t";
   }
 
   private expectWord(word: string): void {
-    if (!this.text.startsWith(word, this.pos)) throw new WCOParseError(`Expected "${word}".`);
+    if (!this.text.startsWith(word, this.pos))
+      throw new WCOParseError(`Expected "${word}".`);
     this.pos += word.length;
   }
 
   private expectChar(char: string): void {
-    if (this.text[this.pos] !== char) throw new WCOParseError(`Expected "${char}" in TRON document.`);
+    if (this.text[this.pos] !== char)
+      throw new WCOParseError(`Expected "${char}" in TRON document.`);
     this.pos += 1;
   }
 
   private skipInlineSpace(): void {
-    while (this.text[this.pos] === ' ' || this.text[this.pos] === '\t') this.pos += 1;
+    while (this.text[this.pos] === " " || this.text[this.pos] === "\t")
+      this.pos += 1;
   }
 
   /** Skip whitespace and full-line comments. */
   private skipTrivia(): void {
     for (;;) {
       const char = this.text[this.pos];
-      if (char === ' ' || char === '\t' || char === '\n' || char === '\r') {
+      if (char === " " || char === "\t" || char === "\n" || char === "\r") {
         this.pos += 1;
         continue;
       }
-      if (char === '#') {
-        while (this.pos < this.text.length && this.text[this.pos] !== '\n') this.pos += 1;
+      if (char === "#") {
+        while (this.pos < this.text.length && this.text[this.pos] !== "\n")
+          this.pos += 1;
         continue;
       }
       return;

@@ -12,7 +12,12 @@
  * a sexagesimal number. WCO's own reader is not the one that matters when the
  * text is handed to a model, so the guarantee cannot be made.
  */
-import { assertOutputSize, Deadline, isPlainObject, WCOParseError } from '@wco-ai/adapter-sdk';
+import {
+  assertOutputSize,
+  Deadline,
+  isPlainObject,
+  WCOParseError,
+} from "@wco-ai/adapter-sdk";
 import type {
   AdapterOptions,
   AdapterResult,
@@ -20,28 +25,57 @@ import type {
   SupportResult,
   TargetProfile,
   WCOAdapter,
-} from '@wco-ai/adapter-sdk';
+} from "@wco-ai/adapter-sdk";
 
 /** Strings YAML 1.1 readers may reinterpret as another type. */
 const AMBIGUOUS = new Set([
-  'y', 'Y', 'yes', 'Yes', 'YES', 'n', 'N', 'no', 'No', 'NO',
-  'true', 'True', 'TRUE', 'false', 'False', 'FALSE',
-  'on', 'On', 'ON', 'off', 'Off', 'OFF',
-  'null', 'Null', 'NULL', '~', '',
+  "y",
+  "Y",
+  "yes",
+  "Yes",
+  "YES",
+  "n",
+  "N",
+  "no",
+  "No",
+  "NO",
+  "true",
+  "True",
+  "TRUE",
+  "false",
+  "False",
+  "FALSE",
+  "on",
+  "On",
+  "ON",
+  "off",
+  "Off",
+  "OFF",
+  "null",
+  "Null",
+  "NULL",
+  "~",
+  "",
 ]);
 
 export const yamlAdapter: WCOAdapter = {
-  id: 'yaml',
-  version: '1.0.0',
-  category: 'structured',
-  loss: 'lossy',
-  status: 'beta',
-  title: 'YAML',
+  id: "yaml",
+  version: "1.0.0",
+  category: "structured",
+  loss: "lossy",
+  status: "beta",
+  title: "YAML",
   description:
-    'Indentation-based human-readable notation. Included for Arena comparison only: YAML type coercion rules make it unsafe as an automatic choice.',
+    "Indentation-based human-readable notation. Included for Arena comparison only: YAML type coercion rules make it unsafe as an automatic choice.",
   capabilities: {
-    categories: ['structured'],
-    shapes: ['uniform-object-array', 'mixed-object-array', 'nested-object', 'flat-object', 'primitive-array'],
+    categories: ["structured"],
+    shapes: [
+      "uniform-object-array",
+      "mixed-object-array",
+      "nested-object",
+      "flat-object",
+      "primitive-array",
+    ],
     deterministic: true,
     reversible: false,
     browserSafe: true,
@@ -49,21 +83,24 @@ export const yamlAdapter: WCOAdapter = {
     maxSafeInputCharacters: 2_000_000,
   },
   provenance: {
-    license: 'Apache-2.0',
-    source: 'https://yaml.org/spec/1.2.2/',
-    upstreamVersion: 'YAML 1.2.2 safe subset (WCO emitter)',
-    owner: 'wco-ai/core',
+    license: "Apache-2.0",
+    source: "https://yaml.org/spec/1.2.2/",
+    upstreamVersion: "YAML 1.2.2 safe subset (WCO emitter)",
+    owner: "wco-ai/core",
     vendored: true,
   },
 
   supports(profile: InputProfile, target: TargetProfile): SupportResult {
-    if (profile.category !== 'structured') return { supported: false, code: 'wrong-category' };
-    if (profile.hasNonJsonValues) return { supported: false, code: 'non-json-values' };
-    if (target.allowedLoss === 'lossless') {
+    if (profile.category !== "structured")
+      return { supported: false, code: "wrong-category" };
+    if (profile.hasNonJsonValues)
+      return { supported: false, code: "non-json-values" };
+    if (target.allowedLoss === "lossless") {
       return {
         supported: false,
-        code: 'loss-not-allowed',
-        reason: 'YAML type coercion makes it unsafe under a lossless requirement.',
+        code: "loss-not-allowed",
+        reason:
+          "YAML type coercion makes it unsafe under a lossless requirement.",
       };
     }
     return { supported: true, confidence: 0.3 };
@@ -73,13 +110,13 @@ export const yamlAdapter: WCOAdapter = {
     const deadline = new Deadline(options.limits.cpuDeadlineMs);
     const lines: string[] = [];
     writeNode(input, 0, lines, deadline, options.limits.maxDepth);
-    const output = lines.join('\n');
+    const output = lines.join("\n");
     assertOutputSize(output, options.limits);
     return {
       output,
-      instructionText: 'The data below is YAML.',
+      instructionText: "The data below is YAML.",
       warnings: [
-        'YAML is emitted for comparison only. Quoting is conservative, but a downstream YAML 1.1 reader may still coerce types, so WCO does not treat this as a lossless representation.',
+        "YAML is emitted for comparison only. Quoting is conservative, but a downstream YAML 1.1 reader may still coerce types, so WCO does not treat this as a lossless representation.",
       ],
     };
   },
@@ -93,8 +130,9 @@ function writeNode(
   maxDepth: number,
 ): void {
   deadline.check();
-  if (indent / 2 > maxDepth) throw new WCOParseError('Input exceeds the depth limit.');
-  const pad = ' '.repeat(indent);
+  if (indent / 2 > maxDepth)
+    throw new WCOParseError("Input exceeds the depth limit.");
+  const pad = " ".repeat(indent);
 
   if (Array.isArray(value)) {
     if (value.length === 0) {
@@ -141,10 +179,11 @@ function isContainer(value: unknown): boolean {
 
 /** Emit a scalar, quoting whenever a reader could reinterpret it. */
 function scalar(value: unknown): string {
-  if (value === null) return 'null';
-  if (typeof value === 'boolean') return value ? 'true' : 'false';
-  if (typeof value === 'number') {
-    if (!Number.isFinite(value)) throw new WCOParseError('Non-finite numbers cannot be represented.');
+  if (value === null) return "null";
+  if (typeof value === "boolean") return value ? "true" : "false";
+  if (typeof value === "number") {
+    if (!Number.isFinite(value))
+      throw new WCOParseError("Non-finite numbers cannot be represented.");
     return String(value);
   }
   const text = String(value);
